@@ -30,6 +30,12 @@
       "name": "Poland",
       "flag": "🇵🇱",
       "video": ""
+    },
+    {
+      "id": "united_states",
+      "name": "United States",
+      "flag": "🇺🇸",
+      "video": ""
     }
   ]
 }
