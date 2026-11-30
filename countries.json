@@ -18,6 +18,12 @@
       "name": "Sweden",
       "flag": "🇸🇪",
       "video": ""
+    },
+    {
+      "id": "romania",
+      "name": "Romania",
+      "flag": "🇷🇴",
+      "video": ""
     }
   ]
 }
