@@ -3,64 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BigFact Map · The biggest company in every region</title>
-<meta name="description" content="Tap any region and see its biggest company. Interactive maps from the BigFact YouTube Shorts.">
-<meta property="og:title" content="BigFact Map">
-<meta property="og:description" content="The biggest company in every region. Tap the map.">
+<title>BigFact · The world in numbers</title>
+<meta name="description" content="Interactive maps, companies and facts from the BigFact videos. Explore countries, regions and the numbers behind every video.">
+<meta property="og:title" content="BigFact · The world in numbers">
+<meta property="og:description" content="Interactive maps, companies and facts from the BigFact videos.">
 <meta property="og:image" content="icon-192.png">
 <meta name="theme-color" content="#0B1020">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0B1020; --panel:#121a30; --panel2:#18223d; --line:rgba(255,255,255,.08);
-  --text:#F5F7FB; --muted:#8C96B0; --yellow:#FFD21E; --gold:#FACC15; --red:#EF4444; --green:#22C55E;
-  --display:'Anton','Impact','Arial Narrow',sans-serif;
+  --bg:#0B1020; --bg2:#0e1528; --panel:#121a30; --panel2:#18223d; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#F5F7FB; --soft:#c8cfe0; --muted:#8C96B0; --yellow:#FFD21E; --gold:#FACC15; --red:#EF4444; --green:#22C55E;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --brand:'Anton','Impact','Arial Narrow',sans-serif;
   --ui:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);color:var(--text);font-family:var(--ui);-webkit-text-size-adjust:100%}
-body{min-height:100vh;background:radial-gradient(1200px 600px at 50% -200px,#1a2550 0%,transparent 70%),var(--bg)}
+html{background:var(--bg);color:var(--text);font-family:var(--ui);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(1200px 520px at 50% -240px,#1a2550 0%,transparent 70%),var(--bg);line-height:1.5}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a{color:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:16px 16px 40px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:6px}
 
 /* header */
-header{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
-header img{width:40px;height:40px;border-radius:10px}
-.brand{font-family:var(--display);font-size:26px;letter-spacing:.5px;line-height:1}
-.brand span{color:var(--yellow)}
-.tag{color:var(--muted);font-size:13px;margin-top:3px}
-header .yt{margin-left:auto;font-size:13px;font-weight:800;padding:9px 12px;border-radius:999px;background:#e62117;text-decoration:none;white-space:nowrap}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.82);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--brand);font-size:24px;letter-spacing:.5px;line-height:1}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand b{font-weight:400;color:var(--yellow)}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav a{padding:8px 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);transition:color .2s,background .2s}
+.nav a:hover{color:var(--text)}
+.nav a[aria-current="page"]{color:var(--text);background:rgba(255,255,255,.07)}
+.yt{margin-left:auto;font-size:13px;font-weight:800;padding:8px 13px;border-radius:999px;background:#e62117;white-space:nowrap}
+@media(max-width:620px){.bar{gap:10px}.brand span{display:none}.nav{margin-left:0}.nav a{padding:7px 10px;font-size:13px}.yt{padding:7px 10px}}
 
-/* country chips */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:14px}
+/* type */
+.k{font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}
+.k.m{color:var(--muted)}
+h1,.h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,60px);line-height:1.04;letter-spacing:-.5px}
+h2.sec{font-family:var(--display);font-weight:500;font-size:clamp(22px,3.2vw,30px);letter-spacing:-.2px;margin:0 0 16px}
+.lead{color:var(--soft);font-size:clamp(15px,1.8vw,18px);max-width:640px}
+section.block{margin-top:56px}
+.rowhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.rowhead h2.sec{margin:0}
+.more{font-size:13px;font-weight:700;color:var(--muted)}
+.more:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;background:var(--text);color:var(--bg);font-weight:800;font-size:14px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.btn.yt2{background:#e62117;color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* hero */
+.hero{display:grid;gap:28px;padding:40px 0 8px;align-items:center}
+@media(min-width:880px){.hero{grid-template-columns:1.1fr .9fr}}
+.hero .media{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--panel);aspect-ratio:16/10;position:relative}
+.hero .media img{width:100%;height:100%;object-fit:cover}
+.hero .media .play{position:absolute;inset:auto 16px 16px auto;background:#e62117;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px}
+.hero h1{margin:12px 0 14px}
+
+/* cards */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{display:flex;flex-direction:column;gap:9px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card .thumb{aspect-ratio:16/9;background:var(--bg2);overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.03)}
+.card .in2{padding:4px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-family:var(--display);font-weight:500;font-size:19px;line-height:1.2}
+.card p{color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card time{font-size:12px;color:var(--muted)}
+
+/* themes & countries */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:14px;transition:border-color .2s,background .2s}
+.chip:hover{border-color:var(--line2)}
+.chip small{color:var(--muted);font-weight:600}
 .chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
-.chip.soon{opacity:.45;cursor:default}
+.chip[aria-pressed="true"] small{color:#4b5563}
+.clist{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.ccard{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s}
+.ccard:hover{border-color:var(--line2)}
+.ccard .fl{font-size:28px;line-height:1}
+.ccard b{display:block;font-size:15px}
+.ccard small{color:var(--muted);font-size:12.5px}
 
-/* title */
-.title{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 0 12px}
-.title h1{white-space:nowrap}
-@media(max-width:560px){.modes{width:100%}.modes button{flex:1}}
-.title h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,7vw,44px);line-height:1;letter-spacing:.5px}
-.title h1 em{font-style:normal;color:var(--yellow)}
-.title p{color:var(--muted);font-size:13px;margin-top:6px}
+/* facts */
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.fact{padding:20px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:10px}
+.fact q{font-family:var(--display);font-size:19px;line-height:1.35;quotes:none}
+.fact .src{font-size:12px;color:var(--muted)}
+.fact .src a{text-decoration:underline;text-underline-offset:2px}
 
-/* mode switch */
-.modes{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;flex:0 0 auto}
-.modes button{padding:8px 12px;border-radius:999px;font-size:13px;font-weight:800;color:var(--muted)}
-.modes button[aria-pressed="true"]{background:var(--yellow);color:#111}
+/* atlas */
+.atlas{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:10px;overflow:hidden}
+.atlas svg{display:block;width:100%;height:auto}
+.atlas path{fill:#243049;stroke:var(--bg);stroke-width:.6;transition:fill .2s}
+.atlas path.has{fill:var(--yellow);cursor:pointer}
+.atlas path.has:hover{fill:#fff1a6}
+.atlas path:not(.has):hover{fill:#2f3d5e}
+.atlas .tip{position:absolute;pointer-events:none;background:#0b1020ee;border:1px solid var(--line2);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600;transform:translate(-50%,-120%);white-space:nowrap;opacity:0;transition:opacity .15s}
+.atlas .loading{padding:80px 10px;text-align:center;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 
-/* layout */
-.grid{display:grid;gap:16px}
-@media(min-width:900px){.grid{grid-template-columns:1.15fr .85fr;align-items:start}.side{position:sticky;top:16px}}
-
-/* map */
+/* country page (map module, from the original site) */
+.mgrid{display:grid;gap:16px}
+@media(min-width:900px){.mgrid{grid-template-columns:1.15fr .85fr;align-items:start}.side{position:sticky;top:78px}}
 .mapbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:10px;position:relative}
 svg.map{display:block;width:100%;height:auto;max-height:78vh;touch-action:manipulation}
 .reg{stroke:var(--bg);stroke-width:1.6;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .2s,opacity .2s,stroke .2s}
@@ -77,27 +139,26 @@ svg.map{display:block;width:100%;height:auto;max-height:78vh;touch-action:manipu
 .hit{fill:transparent;cursor:pointer}
 .crown{font-size:30px;pointer-events:none;text-anchor:middle;dominant-baseline:central}
 .map.guess .crown{display:none}
-.hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;color:var(--muted);pointer-events:none}
-
-/* card */
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:18px 18px 20px;min-height:178px;position:relative;overflow:hidden}
-.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,var(--muted))}
-.card .k{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
-.card .co{font-family:var(--display);font-size:clamp(28px,7vw,38px);line-height:1.05;margin:6px 0 4px;letter-spacing:.3px}
-.card .meta{color:#c8cfe0;font-size:14px}
-.card .big{font-family:var(--display);font-size:clamp(40px,10vw,56px);line-height:1;margin-top:12px;color:var(--yellow)}
-.card .top{display:inline-block;margin-top:14px;padding:8px 12px;border-radius:10px;background:rgba(255,210,30,.12);color:var(--yellow);font-weight:900;font-size:13px;letter-spacing:.8px}
-.card .note{margin-top:12px;font-weight:800;font-size:14px;color:var(--yellow)}
-.card .rank{margin-top:10px;font-size:13px;color:var(--muted)}
-.card .empty{color:var(--muted);font-size:15px;line-height:1.5;padding-top:8px}
-.card .empty b{color:var(--text)}
-.card .btn{margin-top:14px;display:inline-block;padding:10px 14px;border-radius:12px;background:var(--text);color:var(--bg);font-weight:800;font-size:14px}
+.mtitle{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 14px}
+.modes{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;flex:0 0 auto}
+.modes button{padding:8px 12px;border-radius:999px;font-size:13px;font-weight:800;color:var(--muted)}
+.modes button[aria-pressed="true"]{background:var(--yellow);color:#111}
+@media(max-width:560px){.modes{width:100%}.modes button{flex:1}}
+.mcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:18px 18px 20px;min-height:178px;position:relative;overflow:hidden}
+.mcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,var(--muted))}
+.mcard .kk{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.mcard .co{font-family:var(--brand);font-size:clamp(28px,7vw,38px);line-height:1.05;margin:6px 0 4px;letter-spacing:.3px}
+.mcard .meta{color:var(--soft);font-size:14px}
+.mcard .big{font-family:var(--brand);font-size:clamp(40px,10vw,56px);line-height:1;margin-top:12px;color:var(--yellow)}
+.mcard .top1{display:inline-block;margin-top:14px;padding:8px 12px;border-radius:10px;background:rgba(255,210,30,.12);color:var(--yellow);font-weight:900;font-size:13px;letter-spacing:.8px}
+.mcard .note{margin-top:12px;font-weight:800;font-size:14px;color:var(--yellow)}
+.mcard .rank{margin-top:10px;font-size:13px;color:var(--muted)}
+.mcard .empty{color:var(--muted);font-size:15px;line-height:1.5;padding-top:8px}
+.mcard .empty b{color:var(--text)}
+.mcard .btn{margin-top:14px}
 .pop{animation:pop .35s ease}
-@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
-
-/* ranking */
-section{margin-top:16px}
-h2{font-size:13px;font-weight:900;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:0 0 10px 4px}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:none;opacity:1}}
+h3.small{font-size:12px;font-weight:900;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:16px 0 10px 4px}
 .rank-list{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:6px}
 .row{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px;border-radius:14px}
 .row:hover,.row.sel{background:rgba(255,255,255,.05)}
@@ -107,54 +168,92 @@ h2{font-size:13px;font-weight:900;letter-spacing:1.5px;color:var(--muted);text-t
 .row .who small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .bar{grid-column:2/4;height:5px;border-radius:5px;background:var(--c);margin-top:-4px;opacity:.9}
 .row .v{font-weight:900;font-size:14px;font-variant-numeric:tabular-nums}
-.row .v.top1{color:var(--yellow);font-size:11px;letter-spacing:.5px}
+.row .v.t1{color:var(--yellow);font-size:11px;letter-spacing:.5px}
 .sep{font-size:12px;color:var(--muted);padding:12px 12px 4px}
-
-/* about */
-.about{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px 18px;font-size:13px;color:#c8cfe0;line-height:1.55}
+.about{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:13.5px;color:var(--soft);line-height:1.6}
 .about li{margin-left:18px}
-footer{margin-top:22px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:22px 0 34px}
+.kpi{padding:16px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.kpi .v{font-family:var(--display);font-size:28px;font-weight:700;line-height:1.1}
+.kpi .l{font-size:12px;color:var(--muted);font-weight:600;margin-top:4px}
+.chead{padding:34px 0 0}
+.chead .fl{font-size:44px;line-height:1;margin-bottom:10px}
+
+/* video page */
+.vgrid{display:grid;gap:24px;margin-top:22px}
+@media(min-width:900px){.vgrid{grid-template-columns:1.25fr .75fr;align-items:start}}
+.player{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000}
+.player iframe{width:100%;height:100%;border:0}
+.player.short{aspect-ratio:9/16;max-height:78vh;margin:0 auto;width:min(100%,440px)}
+.vside{display:flex;flex-direction:column;gap:14px}
+.vside .lead{font-size:16px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.tbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:auto}
+table.t th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:800;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t td.num{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+table.t td small{color:var(--muted)}
+@media(max-width:640px){table.t th:nth-child(4),table.t td:nth-child(4),table.t th:nth-child(6),table.t td:nth-child(6){display:none}table.t td,table.t th{padding:10px 10px}}
+.srcs{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--soft)}
+.srcs li{margin-left:18px}
+.srcs a{text-decoration:underline;text-underline-offset:2px}
+
+.empty-box{padding:36px 20px;border:1px dashed var(--line2);border-radius:var(--r);text-align:center;color:var(--muted)}
+.err{padding:60px 10px;text-align:center;color:var(--muted)}
+footer.wrap{margin:80px auto 30px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
 footer a{color:var(--text);font-weight:600}
-.err{padding:40px 10px;text-align:center;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img src="icon-192.png" alt="">
-    <div>
-      <div class="brand">Big<span>Fact</span> Map</div>
-      <div class="tag">The biggest company in every region</div>
-    </div>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#/"><img src="icon-192.png" alt=""><span>Big<b>Fact</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/atlas" data-nav="atlas">Atlas</a>
+      <a href="#/library" data-nav="library">Library</a>
+    </nav>
     <a class="yt" id="ytChannel" href="#" target="_blank" rel="noopener" hidden>▶ YouTube</a>
-  </header>
+  </div>
+</header>
 
-  <nav class="chips" id="chips" aria-label="Countries"></nav>
+<main id="app" class="wrap"><div class="err">Loading…</div></main>
 
-  <main id="app"><div class="err">Loading…</div></main>
-
-  <footer>
-    Data from public company rankings and official registers.<br>
-    Spotted a mistake? Tell us in the comments of the Short.
-  </footer>
-</div>
+<footer class="wrap">
+  Data from company reports, official registers and public rankings — every number shows its source and year.<br>
+  Spotted a mistake? Tell us in the comments of the video.
+</footer>
 
 <script>
+/* ---------- config ---------- */
+const QS = new URLSearchParams(location.search);
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const API = (LOCAL && QS.get("api")) || "https://bigfact-agendador.bigfacts-comercial.workers.dev/site/v1/";
+const CDN = (LOCAL && QS.get("cdn")) || "https://cdn.jsdelivr.net/npm/";
+const ISO = [["AW",533,"aruba","Aruba"],["AF",4,"afghanistan","Afghanistan"],["AO",24,"angola","Angola"],["AI",660,"anguilla","Anguilla"],["AX",248,"aland_islands","Åland Islands"],["AL",8,"albania","Albania"],["AD",20,"andorra","Andorra"],["AE",784,"united_arab_emirates","United Arab Emirates"],["AR",32,"argentina","Argentina"],["AM",51,"armenia","Armenia"],["AS",16,"american_samoa","American Samoa"],["AQ",10,"antarctica","Antarctica"],["TF",260,"french_southern_territories","French Southern Territories"],["AG",28,"antigua_and_barbuda","Antigua and Barbuda"],["AU",36,"australia","Australia"],["AT",40,"austria","Austria"],["AZ",31,"azerbaijan","Azerbaijan"],["BI",108,"burundi","Burundi"],["BE",56,"belgium","Belgium"],["BJ",204,"benin","Benin"],["BQ",535,"bonaire","Bonaire"],["BF",854,"burkina_faso","Burkina Faso"],["BD",50,"bangladesh","Bangladesh"],["BG",100,"bulgaria","Bulgaria"],["BH",48,"bahrain","Bahrain"],["BS",44,"bahamas","Bahamas"],["BA",70,"bosnia_and_herzegovina","Bosnia and Herzegovina"],["BL",652,"saint_barthelemy","Saint Barthélemy"],["BY",112,"belarus","Belarus"],["BZ",84,"belize","Belize"],["BM",60,"bermuda","Bermuda"],["BO",68,"bolivia","Bolivia"],["BR",76,"brazil","Brazil"],["BB",52,"barbados","Barbados"],["BN",96,"brunei","Brunei"],["BT",64,"bhutan","Bhutan"],["BV",74,"bouvet_island","Bouvet Island"],["BW",72,"botswana","Botswana"],["CF",140,"central_african_republic","Central African Republic"],["CA",124,"canada","Canada"],["CC",166,"cocos_keeling_islands","Cocos (Keeling) Islands"],["CH",756,"switzerland","Switzerland"],["CL",152,"chile","Chile"],["CN",156,"china","China"],["CI",384,"ivory_coast","Ivory Coast"],["CM",120,"cameroon","Cameroon"],["CD",180,"dr_congo","DR Congo"],["CG",178,"congo","Congo"],["CK",184,"cook_islands","Cook Islands"],["CO",170,"colombia","Colombia"],["KM",174,"comoros","Comoros"],["CV",132,"cabo_verde","Cabo Verde"],["CR",188,"costa_rica","Costa Rica"],["CU",192,"cuba","Cuba"],["CW",531,"curacao","Curaçao"],["CX",162,"christmas_island","Christmas Island"],["KY",136,"cayman_islands","Cayman Islands"],["CY",196,"cyprus","Cyprus"],["CZ",203,"czechia","Czechia"],["DE",276,"germany","Germany"],["DJ",262,"djibouti","Djibouti"],["DM",212,"dominica","Dominica"],["DK",208,"denmark","Denmark"],["DO",214,"dominican_republic","Dominican Republic"],["DZ",12,"algeria","Algeria"],["EC",218,"ecuador","Ecuador"],["EG",818,"egypt","Egypt"],["ER",232,"eritrea","Eritrea"],["EH",732,"western_sahara","Western Sahara"],["ES",724,"spain","Spain"],["EE",233,"estonia","Estonia"],["ET",231,"ethiopia","Ethiopia"],["FI",246,"finland","Finland"],["FJ",242,"fiji","Fiji"],["FK",238,"falkland_islands_malvinas","Falkland Islands (Malvinas)"],["FR",250,"france","France"],["FO",234,"faroe_islands","Faroe Islands"],["FM",583,"micronesia","Micronesia"],["GA",266,"gabon","Gabon"],["GB",826,"united_kingdom","United Kingdom"],["GE",268,"georgia","Georgia"],["GG",831,"guernsey","Guernsey"],["GH",288,"ghana","Ghana"],["GI",292,"gibraltar","Gibraltar"],["GN",324,"guinea","Guinea"],["GP",312,"guadeloupe","Guadeloupe"],["GM",270,"gambia","Gambia"],["GW",624,"guinea_bissau","Guinea-Bissau"],["GQ",226,"equatorial_guinea","Equatorial Guinea"],["GR",300,"greece","Greece"],["GD",308,"grenada","Grenada"],["GL",304,"greenland","Greenland"],["GT",320,"guatemala","Guatemala"],["GF",254,"french_guiana","French Guiana"],["GU",316,"guam","Guam"],["GY",328,"guyana","Guyana"],["HK",344,"hong_kong","Hong Kong"],["HM",334,"heard_island_and_mcdonald_islands","Heard Island and McDonald Islands"],["HN",340,"honduras","Honduras"],["HR",191,"croatia","Croatia"],["HT",332,"haiti","Haiti"],["HU",348,"hungary","Hungary"],["ID",360,"indonesia","Indonesia"],["IM",833,"isle_of_man","Isle of Man"],["IN",356,"india","India"],["IO",86,"british_indian_ocean_territory","British Indian Ocean Territory"],["IE",372,"ireland","Ireland"],["IR",364,"iran","Iran"],["IQ",368,"iraq","Iraq"],["IS",352,"iceland","Iceland"],["IL",376,"israel","Israel"],["IT",380,"italy","Italy"],["JM",388,"jamaica","Jamaica"],["JE",832,"jersey","Jersey"],["JO",400,"jordan","Jordan"],["JP",392,"japan","Japan"],["KZ",398,"kazakhstan","Kazakhstan"],["KE",404,"kenya","Kenya"],["KG",417,"kyrgyzstan","Kyrgyzstan"],["KH",116,"cambodia","Cambodia"],["KI",296,"kiribati","Kiribati"],["KN",659,"saint_kitts_and_nevis","Saint Kitts and Nevis"],["KR",410,"south_korea","South Korea"],["KW",414,"kuwait","Kuwait"],["LA",418,"laos","Laos"],["LB",422,"lebanon","Lebanon"],["LR",430,"liberia","Liberia"],["LY",434,"libya","Libya"],["LC",662,"saint_lucia","Saint Lucia"],["LI",438,"liechtenstein","Liechtenstein"],["LK",144,"sri_lanka","Sri Lanka"],["LS",426,"lesotho","Lesotho"],["LT",440,"lithuania","Lithuania"],["LU",442,"luxembourg","Luxembourg"],["LV",428,"latvia","Latvia"],["MO",446,"macao","Macao"],["MF",663,"saint_martin_french_part","Saint Martin (French part)"],["MA",504,"morocco","Morocco"],["MC",492,"monaco","Monaco"],["MD",498,"moldova","Moldova"],["MG",450,"madagascar","Madagascar"],["MV",462,"maldives","Maldives"],["MX",484,"mexico","Mexico"],["MH",584,"marshall_islands","Marshall Islands"],["MK",807,"north_macedonia","North Macedonia"],["ML",466,"mali","Mali"],["MT",470,"malta","Malta"],["MM",104,"myanmar","Myanmar"],["ME",499,"montenegro","Montenegro"],["MN",496,"mongolia","Mongolia"],["MP",580,"northern_mariana_islands","Northern Mariana Islands"],["MZ",508,"mozambique","Mozambique"],["MR",478,"mauritania","Mauritania"],["MS",500,"montserrat","Montserrat"],["MQ",474,"martinique","Martinique"],["MU",480,"mauritius","Mauritius"],["MW",454,"malawi","Malawi"],["MY",458,"malaysia","Malaysia"],["YT",175,"mayotte","Mayotte"],["NA",516,"namibia","Namibia"],["NC",540,"new_caledonia","New Caledonia"],["NE",562,"niger","Niger"],["NF",574,"norfolk_island","Norfolk Island"],["NG",566,"nigeria","Nigeria"],["NI",558,"nicaragua","Nicaragua"],["NU",570,"niue","Niue"],["NL",528,"netherlands","Netherlands"],["NO",578,"norway","Norway"],["NP",524,"nepal","Nepal"],["NR",520,"nauru","Nauru"],["NZ",554,"new_zealand","New Zealand"],["OM",512,"oman","Oman"],["PK",586,"pakistan","Pakistan"],["PA",591,"panama","Panama"],["PN",612,"pitcairn","Pitcairn"],["PE",604,"peru","Peru"],["PH",608,"philippines","Philippines"],["PW",585,"palau","Palau"],["PG",598,"papua_new_guinea","Papua New Guinea"],["PL",616,"poland","Poland"],["PR",630,"puerto_rico","Puerto Rico"],["KP",408,"north_korea","North Korea"],["PT",620,"portugal","Portugal"],["PY",600,"paraguay","Paraguay"],["PS",275,"palestine","Palestine"],["PF",258,"french_polynesia","French Polynesia"],["QA",634,"qatar","Qatar"],["RE",638,"reunion","Réunion"],["RO",642,"romania","Romania"],["RU",643,"russia","Russia"],["RW",646,"rwanda","Rwanda"],["SA",682,"saudi_arabia","Saudi Arabia"],["SD",729,"sudan","Sudan"],["SN",686,"senegal","Senegal"],["SG",702,"singapore","Singapore"],["GS",239,"south_georgia_and_the_south_sandwich_islands","South Georgia and the South Sandwich Islands"],["SH",654,"saint_helena","Saint Helena"],["SJ",744,"svalbard_and_jan_mayen","Svalbard and Jan Mayen"],["SB",90,"solomon_islands","Solomon Islands"],["SL",694,"sierra_leone","Sierra Leone"],["SV",222,"el_salvador","El Salvador"],["SM",674,"san_marino","San Marino"],["SO",706,"somalia","Somalia"],["PM",666,"saint_pierre_and_miquelon","Saint Pierre and Miquelon"],["RS",688,"serbia","Serbia"],["SS",728,"south_sudan","South Sudan"],["ST",678,"sao_tome_and_principe","Sao Tome and Principe"],["SR",740,"suriname","Suriname"],["SK",703,"slovakia","Slovakia"],["SI",705,"slovenia","Slovenia"],["SE",752,"sweden","Sweden"],["SZ",748,"eswatini","Eswatini"],["SX",534,"sint_maarten_dutch_part","Sint Maarten (Dutch part)"],["SC",690,"seychelles","Seychelles"],["SY",760,"syria","Syria"],["TC",796,"turks_and_caicos_islands","Turks and Caicos Islands"],["TD",148,"chad","Chad"],["TG",768,"togo","Togo"],["TH",764,"thailand","Thailand"],["TJ",762,"tajikistan","Tajikistan"],["TK",772,"tokelau","Tokelau"],["TM",795,"turkmenistan","Turkmenistan"],["TL",626,"timor_leste","Timor-Leste"],["TO",776,"tonga","Tonga"],["TT",780,"trinidad_and_tobago","Trinidad and Tobago"],["TN",788,"tunisia","Tunisia"],["TR",792,"turkey","Turkey"],["TV",798,"tuvalu","Tuvalu"],["TW",158,"taiwan","Taiwan"],["TZ",834,"tanzania","Tanzania"],["UG",800,"uganda","Uganda"],["UA",804,"ukraine","Ukraine"],["UM",581,"united_states_minor_outlying_islands","United States Minor Outlying Islands"],["UY",858,"uruguay","Uruguay"],["US",840,"united_states","United States"],["UZ",860,"uzbekistan","Uzbekistan"],["VA",336,"vatican_city","Vatican City"],["VC",670,"saint_vincent_and_the_grenadines","Saint Vincent and the Grenadines"],["VE",862,"venezuela","Venezuela"],["VG",92,"virgin_islands","Virgin Islands"],["VI",850,"virgin_islands","Virgin Islands"],["VN",704,"vietnam","Vietnam"],["VU",548,"vanuatu","Vanuatu"],["WF",876,"wallis_and_futuna","Wallis and Futuna"],["WS",882,"samoa","Samoa"],["YE",887,"yemen","Yemen"],["ZA",710,"south_africa","South Africa"],["ZM",894,"zambia","Zambia"],["ZW",716,"zimbabwe","Zimbabwe"]]; // [iso2, numeric, id, name]
+const BY_ID = new Map(ISO.map(c => [c[2], c]));
+const BY_NUM = new Map(ISO.map(c => [c[1], c]));
 const CAT = {auto:"#3B82F6",energy:"#F59E0B",retail:"#22C55E",paper:"#84CC16",food:"#F97316",industry:"#A855F7",
   mining:"#EF4444",air:"#06B6D4",gold:"#FACC15",steel:"#EF4444",bet:"#EC4899",fuel:"#F43F5E",
   tech:"#818CF8",health:"#2DD4BF",telecom:"#38BDF8",defense:"#CBD5E1",pharma:"#F472B6"};
-const $ = s => document.querySelector(s);
+const CATS = {geography:"Geography",history:"History",economy:"Economy",companies:"Companies",statistics:"Statistics",world_records:"World Records",other:"Other Facts"};
+
+/* ---------- helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = m => m >= 1000 ? `€${(m/1000).toFixed(2)}B` : `€${Math.round(m)}M`;
 const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const flagOf = iso2 => iso2 && /^[A-Z]{2}$/.test(iso2) ? String.fromCodePoint(...[...iso2].map(c => 0x1f1a5 + c.charCodeAt(0))) : "";
+const fmtDate = iso => iso ? new Date(iso).toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" }) : "";
+const ytId = u => { try { const x = new URL(u); return x.searchParams.get("v") || (/youtu\.be$/.test(x.host) ? x.pathname.slice(1) : (x.pathname.match(/\/(shorts|embed)\/([\w-]{6,})/) || [])[2]) || null; } catch(e){ return null; } };
 const store = {
   get(k){ try{ return JSON.parse(localStorage.getItem(k)) }catch(e){ return null } },
   set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
 };
+let COUNTRY = null; // used by TRACK for click events
 
-/* ---- visit counter for the BigFact back office (admin.html) ----
-   Sends anonymous events: page view, country change, region tap, link click.
-   No cookies, no IP stored; a random id in localStorage counts unique visitors. */
+/* ---------- visit counter (BigFact back office) ---------- */
 const TRACK = (() => {
   const API = "https://obxaqlempjyweraiaynr.supabase.co/rest/v1/bigfact_events";
   const KEY = "sb_publishable_bzEOvCVmmI3nKGzitOSRPQ_3Tw81Q9Y";
@@ -194,40 +293,250 @@ const TRACK = (() => {
   };
 })();
 
-let INDEX = null, DATA = null, COUNTRY = null, MODE = "explore", SEL = null, GUESSED = null;
+/* ---------- data ---------- */
+const S = { feed: null, legacy: { countries: [] }, countries: new Map(), apiOk: false };
 const cache = {};
+async function getJSON(url){ const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return r.json(); }
+const api = p => cache["api:" + p] || (cache["api:" + p] = getJSON(API + p).catch(e => { delete cache["api:" + p]; throw e; }));
 
-async function boot(){
-  try{
-    INDEX = await (await fetch("countries.json", {cache:"no-cache"})).json();
-  }catch(e){ $("#app").innerHTML = `<div class="err">Couldn't load the map list.</div>`; return; }
-  if (INDEX.channel){ const a = $("#ytChannel"); a.href = INDEX.channel; a.hidden = false; }
-  window.addEventListener("hashchange", route);
-  route();
-}
-
-function route(){
-  const [c, r] = location.hash.replace(/^#\/?/, "").split("/");
-  const list = INDEX.countries;
-  const found = list.find(x => x.id === c) || list[0];
-  if (!found){ $("#app").innerHTML = `<div class="err">No countries yet.</div>`; return; }
-  load(found, r);
-}
-
-async function load(meta, regionSlug){
-  if (!COUNTRY || COUNTRY.id !== meta.id){
-    COUNTRY = meta; SEL = null; GUESSED = null;
-    try{
-      DATA = cache[meta.id] || (cache[meta.id] = await (await fetch(`${meta.id}.json`, {cache:"no-cache"})).json());
-    }catch(e){ $("#app").innerHTML = `<div class="err">Couldn't load ${esc(meta.name)}.</div>`; return; }
-    prepare(DATA);
-    renderShell();
-    TRACK.country(meta.id);
+async function loadBase(){
+  const [feed, legacy] = await Promise.allSettled([api("feed"), getJSON("countries.json")]);
+  if (feed.status === "fulfilled"){ S.feed = feed.value; S.apiOk = true; }
+  else S.feed = { items: [], countries: [], categories: {}, category_names: CATS, facts: [] };
+  if (legacy.status === "fulfilled") S.legacy = legacy.value;
+  if (S.legacy.channel){ const a = $("#ytChannel"); a.href = S.legacy.channel; a.hidden = false; }
+  // countries = API (videos, companies) ∪ maps already on the site
+  for (const c of S.feed.countries || []){
+    S.countries.set(c.id, { id: c.id, name: c.name, flag: c.flag || flagOf(c.iso2), iso2: c.iso2, videos: c.videos || 0, companies: c.companies || 0, hasMap: !!c.has_map, legacyMap: false });
   }
-  renderChips();
-  if (regionSlug){
-    const r = DATA.regions.find(x => slug(x.region) === regionSlug);
-    if (r && MODE === "explore") select(r.id, false);
+  for (const c of S.legacy.countries || []){
+    const iso = BY_ID.get(c.id);
+    const cur = S.countries.get(c.id);
+    if (cur){ cur.legacyMap = true; if (!cur.video && c.video) cur.video = c.video; continue; }
+    S.countries.set(c.id, { id: c.id, name: c.name, flag: c.flag || (iso ? flagOf(iso[0]) : ""), iso2: iso ? iso[0] : "", videos: c.video ? 1 : 0, companies: 0, hasMap: true, legacyMap: true, special: !iso, video: c.video || "" });
+  }
+}
+const countryList = () => [...S.countries.values()].filter(c => c.hasMap || c.videos).sort((a,b) => (b.videos - a.videos) || a.name.localeCompare(b.name));
+const realCountries = () => countryList().filter(c => !c.special);
+
+/* ---------- small components ---------- */
+function thumbOf(it){ const id = ytId(it.video_url); return it.thumb_url || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "icon-192.png"); }
+function kickerOf(it){
+  const cs = (it.countries || []).map(id => { const c = S.countries.get(id) || (BY_ID.get(id) ? { flag: flagOf(BY_ID.get(id)[0]) } : null); return c ? c.flag : ""; }).join("");
+  return `${esc(CATS[it.category] || "")}${cs ? " · " + cs : ""}`;
+}
+function card(it){
+  return `<a class="card rv" href="#/video/${esc(it.slug)}">
+    <div class="thumb"><img loading="lazy" src="${esc(thumbOf(it))}" alt=""></div>
+    <div class="in2"><span class="k">${kickerOf(it)}</span><h3>${esc(it.title)}</h3>${it.summary ? `<p>${esc(it.summary)}</p>` : ""}<time>${fmtDate(it.published_at)}</time></div>
+  </a>`;
+}
+function ccard(c){
+  const bits = [c.videos ? `${c.videos} video${c.videos > 1 ? "s" : ""}` : "", c.companies ? `${c.companies} companies` : (c.hasMap ? "Interactive map" : "")].filter(Boolean).join(" · ");
+  return `<a class="ccard rv" href="#/country/${esc(c.id)}"><span class="fl">${c.flag || "🌐"}</span><span><b>${esc(c.name)}</b><small>${esc(bits)}</small></span></a>`;
+}
+function fact(f){
+  const src = f.source ? (f.source_url ? `<a href="${esc(f.source_url)}" target="_blank" rel="noopener">${esc(f.source)}</a>` : esc(f.source)) : "";
+  return `<figure class="fact rv"><q>${esc(f.text)}</q><figcaption class="src">${[src ? "Source: " + src : "", f.slug ? `<a href="#/video/${esc(f.slug)}">From the video →</a>` : ""].filter(Boolean).join(" · ")}</figcaption></figure>`;
+}
+const empty = msg => `<div class="empty-box">${msg}</div>`;
+
+function reveal(){
+  const els = document.querySelectorAll(".rv:not(.in)");
+  if (!("IntersectionObserver" in window)) return els.forEach(e => e.classList.add("in"));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -40px 0px" });
+  els.forEach(e => io.observe(e));
+}
+
+/* ---------- router ---------- */
+let viewed = false;
+async function route(){
+  const h = location.hash.replace(/^#/, "");
+  let [a, b, c] = h.replace(/^\//, "").split("/");
+  // old links: #portugal or #portugal/lisboa
+  if (a && !h.startsWith("/") && !["atlas","library","video","country"].includes(a)){ c = b; b = a; a = "country"; }
+  document.querySelectorAll(".nav a").forEach(x => x.toggleAttribute("aria-current", false));
+  const nav = a === "atlas" ? "atlas" : (a === "library" || a === "video") ? "library" : a === "country" ? "atlas" : "home";
+  const cur = document.querySelector(`.nav a[data-nav="${nav}"]`); if (cur) cur.setAttribute("aria-current", "page");
+  COUNTRY = null;
+  try {
+    if (a === "atlas") await pageAtlas();
+    else if (a === "library") await pageLibrary(b);
+    else if (a === "video" && b) await pageVideo(b);
+    else if (a === "country" && b) await pageCountry(b, c);
+    else await pageHome();
+  } catch(e){
+    $("#app").innerHTML = `<div class="err">Couldn't load this page. Please try again later.</div>`;
+  }
+  if (!viewed){ viewed = true; if (a !== "country") TRACK.country(a || "home"); }
+  reveal();
+}
+window.addEventListener("hashchange", () => { route(); if (!/^#\/country\/[^/]+\/./.test(location.hash) && !/^#[a-z_]+\/./.test(location.hash)) window.scrollTo(0, 0); });
+
+/* ---------- home ---------- */
+async function pageHome(){
+  const items = S.feed.items || [];
+  const top = items[0];
+  const cs = countryList();
+  const cats = Object.entries(S.feed.categories || {}).filter(([, n]) => n);
+  const hero = top ? `
+    <section class="hero">
+      <div class="rv"><span class="k">${kickerOf(top)} · Latest video</span>
+        <h1>${esc(top.title)}</h1>
+        ${top.summary ? `<p class="lead">${esc(top.summary)}</p>` : ""}
+        <div class="btns"><a class="btn" href="#/video/${esc(top.slug)}">Explore the data →</a>${top.video_url ? `<a class="btn yt2" href="${esc(top.video_url)}" target="_blank" rel="noopener">▶ Watch</a>` : ""}</div>
+      </div>
+      <a class="media rv" href="#/video/${esc(top.slug)}"><img src="${esc(thumbOf(top))}" alt=""><span class="play">▶ Play</span></a>
+    </section>` : `
+    <section class="hero">
+      <div class="rv"><span class="k">The world in numbers</span>
+        <h1>Maps, companies and facts behind every BigFact video.</h1>
+        <p class="lead">Tap a country, explore its regions and see the biggest companies — with the source and year of every number.</p>
+        <div class="btns"><a class="btn" href="#/atlas">Open the atlas →</a>${cs[0] ? `<a class="btn ghost" href="#/country/${esc(cs[0].id)}">${cs[0].flag} ${esc(cs[0].name)}</a>` : ""}</div>
+      </div>
+      <a class="media rv" href="#/atlas" id="heroAtlas" aria-label="Open the atlas"><div class="atlas" style="border:0;border-radius:0;height:100%;padding:0"><div class="loading">Loading map…</div></div></a>
+    </section>`;
+  $("#app").innerHTML = hero + `
+    ${items.length > 1 ? `<section class="block"><div class="rowhead"><h2 class="sec">Latest videos</h2><a class="more" href="#/library">All videos →</a></div><div class="grid">${items.slice(1, 7).map(card).join("")}</div></section>` : ""}
+    ${cats.length ? `<section class="block"><h2 class="sec">Explore by theme</h2><div class="chips">${cats.map(([k, n]) => `<a class="chip rv" href="#/library/${k}">${esc(CATS[k] || k)} <small>${n}</small></a>`).join("")}</div></section>` : ""}
+    ${cs.filter(c => !c.special).length ? `<section class="block"><div class="rowhead"><h2 class="sec">Countries explored</h2><a class="more" href="#/atlas">Atlas →</a></div><div class="clist">${cs.filter(c => !c.special).map(ccard).join("")}</div></section>` : ""}
+    ${(S.feed.facts || []).length ? `<section class="block"><h2 class="sec">Did you know?</h2><div class="facts">${S.feed.facts.slice(0, 4).map(fact).join("")}</div></section>` : ""}
+    ${top ? `<section class="block"><div class="rowhead"><h2 class="sec">Atlas</h2><a class="more" href="#/atlas">Open →</a></div><a href="#/atlas" id="homeAtlas" class="rv" style="display:block"><div class="atlas"><div class="loading">Loading map…</div></div></a></section>` : ""}`;
+  const box = $("#heroAtlas .atlas") || $("#homeAtlas .atlas");
+  if (box) drawWorld(box, { interactive: false }).catch(() => { box.innerHTML = `<div class="loading">🌍</div>`; });
+}
+
+/* ---------- atlas ---------- */
+let WORLD = null;
+function loadScript(src){ return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+async function loadWorld(){
+  if (WORLD) return WORLD;
+  if (!window.d3 || !d3.geoEqualEarth){ await loadScript(CDN + "d3-array@3/dist/d3-array.min.js"); await loadScript(CDN + "d3-geo@3/dist/d3-geo.min.js"); }
+  if (!window.topojson) await loadScript(CDN + "topojson-client@3/dist/topojson-client.min.js");
+  const topo = await getJSON(CDN + "world-atlas@2/countries-110m.json");
+  const feats = topojson.feature(topo, topo.objects.countries).features.filter(f => f.id !== "010");
+  const proj = d3.geoEqualEarth().fitSize([1000, 500], { type: "FeatureCollection", features: feats });
+  const path = d3.geoPath(proj);
+  WORLD = feats.map(f => ({ num: +f.id, name: f.properties.name, d: path(f) })).filter(x => x.d);
+  return WORLD;
+}
+async function drawWorld(box, { interactive }){
+  const w = await loadWorld();
+  const has = new Map(realCountries().map(c => [c.iso2, c]));
+  box.innerHTML = `<svg viewBox="0 0 1000 500" role="img" aria-label="World map">${w.map(f => {
+    const iso = BY_NUM.get(f.num); const c = iso && has.get(iso[0]);
+    return `<path d="${f.d}" class="${c ? "has" : ""}" data-id="${c ? esc(c.id) : ""}" data-n="${esc(c ? c.name : (iso ? iso[3] : f.name))}"/>`;
+  }).join("")}</svg>${interactive ? `<div class="tip"></div>` : ""}`;
+  if (!interactive) return;
+  const tip = $(".tip", box);
+  const svg = $("svg", box);
+  svg.addEventListener("mousemove", e => {
+    const p = e.target.closest("path");
+    if (!p){ tip.style.opacity = 0; return; }
+    const r = box.getBoundingClientRect();
+    tip.textContent = p.dataset.id ? `${p.dataset.n} →` : `${p.dataset.n} · no videos yet`;
+    tip.style.left = (e.clientX - r.left) + "px"; tip.style.top = (e.clientY - r.top) + "px"; tip.style.opacity = 1;
+  });
+  svg.addEventListener("mouseleave", () => tip.style.opacity = 0);
+  svg.addEventListener("click", e => { const p = e.target.closest("path.has"); if (p) location.hash = `#/country/${p.dataset.id}`; });
+}
+async function pageAtlas(){
+  const cs = countryList();
+  $("#app").innerHTML = `
+    <section class="chead rv"><span class="k">Atlas</span><h1>Explore the world</h1>
+      <p class="lead" style="margin-top:12px">Tap a highlighted country to open its regions, biggest companies and videos.</p></section>
+    <section style="margin-top:26px" class="rv"><div class="atlas" id="world"><div class="loading">Loading map…</div></div>
+      <div class="legend"><span><i style="background:var(--yellow)"></i>Explored by BigFact</span><span><i style="background:#243049"></i>No videos yet</span></div></section>
+    ${cs.length ? `<section class="block"><h2 class="sec">Countries &amp; maps</h2><div class="clist">${cs.map(ccard).join("")}</div></section>` : ""}`;
+  drawWorld($("#world"), { interactive: true }).catch(() => { $("#world").innerHTML = `<div class="loading">The world map couldn't load. Use the list below.</div>`; });
+}
+
+/* ---------- library ---------- */
+async function pageLibrary(cat){
+  const items = (S.feed.items || []).filter(it => !cat || it.category === cat);
+  const counts = S.feed.categories || {};
+  $("#app").innerHTML = `
+    <section class="chead rv"><span class="k">Library</span><h1>${cat ? esc(CATS[cat] || cat) : "Every video, with its data"}</h1>
+      <p class="lead" style="margin-top:12px">Each video has its own page with the numbers, the companies and the sources behind it.</p></section>
+    <div class="chips" style="margin:26px 0 22px">
+      <a class="chip" href="#/library" aria-pressed="${!cat}">All <small>${(S.feed.items || []).length}</small></a>
+      ${Object.entries(CATS).map(([k, n]) => `<a class="chip" href="#/library/${k}" aria-pressed="${cat === k}">${n} <small>${counts[k] || 0}</small></a>`).join("")}
+    </div>
+    ${items.length ? `<div class="grid">${items.map(card).join("")}</div>` : empty(S.apiOk ? "No videos here yet — new ones appear as soon as they're published on YouTube." : "The library is loading slowly right now. Try again in a minute.")}`;
+}
+
+/* ---------- video ---------- */
+async function pageVideo(sl){
+  let it;
+  try { it = await api("item/" + sl); } catch(e){ $("#app").innerHTML = `<div class="err">This video isn't available.</div>`; return; }
+  const id = ytId(it.video_url);
+  const isShort = ["regions","didyouknow","history","world"].includes(it.series) || /short/i.test(it.series || "");
+  const cs = (it.countries || []);
+  const rows = (it.companies || []).map(co => {
+    const s = (co.stats || []).find(x => x.metric === "revenue_eur_m") || (co.stats || [])[0];
+    return { co, s };
+  }).sort((a, b) => ((b.s && b.s.value) || -1) - ((a.s && a.s.value) || -1));
+  $("#app").innerHTML = `
+    <article>
+      <section class="chead rv"><span class="k">${esc(CATS[it.category] || "")}${it.published_at ? " · " + fmtDate(it.published_at) : ""}</span><h1 style="margin-top:10px">${esc(it.title)}</h1></section>
+      <div class="vgrid">
+        <div class="rv">${id ? `<div class="player ${isShort ? "short" : ""}"><iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}" title="${esc(it.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : `<a class="hero media" href="${esc(it.video_url || "#")}" target="_blank" rel="noopener"><img src="${esc(thumbOf(it))}" alt=""></a>`}</div>
+        <aside class="vside rv">
+          ${it.summary ? `<p class="lead">${esc(it.summary).replace(/\n/g, "<br>")}</p>` : ""}
+          ${cs.length ? `<div class="chips">${cs.map(c => `<a class="chip" href="#/country/${esc(c.id)}">${c.flag || ""} ${esc(c.name)}${c.has_map ? " <small>map →</small>" : ""}</a>`).join("")}</div>` : ""}
+          <div class="btns" style="margin-top:4px">${it.video_url ? `<a class="btn yt2" href="${esc(it.video_url)}" target="_blank" rel="noopener">▶ Watch on YouTube</a>` : ""}${cs.find(c => c.has_map) ? `<a class="btn ghost" href="#/country/${esc(cs.find(c => c.has_map).id)}">Open the map</a>` : ""}</div>
+        </aside>
+      </div>
+      ${(it.facts || []).length ? `<section class="block"><h2 class="sec">Did you know?</h2><div class="facts">${it.facts.map(fact).join("")}</div></section>` : ""}
+      ${rows.length ? `<section class="block"><h2 class="sec">Companies in this video</h2><div class="tbox rv"><table class="t"><thead><tr><th>#</th><th>Company</th><th>Region</th><th>Sector</th><th>Revenue</th><th>Source</th></tr></thead><tbody>
+        ${rows.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r.co.name)}</b>${r.co.note ? `<br><small>${esc(r.co.note)}</small>` : ""}</td><td>${esc(r.co.region || "")}</td><td>${esc(r.co.sector || "")}</td>
+          <td class="num">${r.s ? money(r.s.value) + (r.s.year ? ` <small>(${r.s.year})</small>` : "") : "<small>Not confirmed</small>"}</td>
+          <td>${r.s && r.s.source ? (r.s.source_url ? `<a href="${esc(r.s.source_url)}" target="_blank" rel="noopener"><small>${esc(r.s.source)}</small></a>` : `<small>${esc(r.s.source)}</small>`) : ""}</td></tr>`).join("")}
+      </tbody></table></div></section>` : ""}
+      ${(it.sources || []).length ? `<section class="block"><h2 class="sec">Sources</h2><ul class="srcs rv">${it.sources.map(s => `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}${s.publisher ? ` — ${esc(s.publisher)}` : ""}${s.year ? ` (${s.year})` : ""}</li>`).join("")}</ul></section>` : ""}
+      ${(it.related || []).length ? `<section class="block"><h2 class="sec">Related videos</h2><div class="grid">${it.related.map(card).join("")}</div></section>` : ""}
+    </article>`;
+}
+
+/* ---------- country (map from the original site + videos and sources) ---------- */
+let DATA = null, MODE = "explore", SEL = null, GUESSED = null;
+async function pageCountry(id, regionSlug){
+  const meta = S.countries.get(id) || { id, name: (BY_ID.get(id) || [, , , id])[3], flag: BY_ID.get(id) ? flagOf(BY_ID.get(id)[0]) : "", hasMap: false };
+  COUNTRY = meta;
+  if (!DATA || DATA._id !== id){
+    MODE = "explore"; SEL = null; GUESSED = null; DATA = null;
+    let d = null;
+    if (S.apiOk) d = await api("map/" + id).catch(() => null);
+    if (!d && meta.legacyMap) d = await getJSON(`${id}.json`).catch(() => null);
+    if (d){ prepare(d); d._id = id; DATA = d; }
+  }
+  const info = S.apiOk ? await api("country/" + id).catch(() => null) : null;
+  const items = (info && info.items) || [];
+  const legacyVideo = meta.video && !items.length ? meta.video : "";
+  const sources = new Map();
+  if (info) for (const co of info.companies || []) for (const s of co.stats || []) if (s.source) sources.set(s.source, s.source_url || "");
+  const unit = DATA ? (DATA.unit || "region") : "region";
+  const confirmed = DATA ? DATA.regions.filter(r => r.revenue_eur_m != null).length : 0;
+  $("#app").innerHTML = `
+    <section class="chead rv"><div class="fl">${meta.flag || "🌐"}</div><span class="k">${meta.special ? "Special map" : "Country"}</span><h1 style="margin-top:8px">${esc(DATA ? DATA.country : meta.name)}</h1></section>
+    <div class="kpis rv">
+      ${DATA ? `<div class="kpi"><div class="v">${DATA.regions.length}</div><div class="l">${esc(unit)}s mapped</div></div>` : ""}
+      ${DATA && DATA.top ? `<div class="kpi"><div class="v">${esc(DATA.top.company)}</div><div class="l">#1 company · ${money(DATA.top.revenue_eur_m)} (${DATA.year})</div></div>` : ""}
+      ${DATA ? `<div class="kpi"><div class="v">${confirmed}/${DATA.regions.length}</div><div class="l">revenues confirmed</div></div>` : ""}
+      <div class="kpi"><div class="v">${items.length || (legacyVideo ? 1 : 0)}</div><div class="l">videos</div></div>
+    </div>
+    ${DATA ? `<section id="mapmod"></section>` : empty("No interactive map for this country yet.")}
+    ${items.length ? `<section class="block"><h2 class="sec">Videos about ${esc(meta.name)}</h2><div class="grid">${items.map(card).join("")}</div></section>`
+      : legacyVideo ? `<section class="block"><a class="btn yt2" href="${esc(legacyVideo)}" target="_blank" rel="noopener">▶ Watch the Short</a></section>` : ""}
+    ${sources.size ? `<section class="block"><h2 class="sec">Sources</h2><ul class="srcs rv">${[...sources].map(([t, u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</li>`).join("")}</ul></section>` : ""}
+    <section class="block"><h2 class="sec">More countries</h2><div class="chips">${countryList().filter(c => c.id !== id).map(c => `<a class="chip" href="#/country/${esc(c.id)}">${c.flag || "🌐"} ${esc(c.name)}</a>`).join("")}</div></section>`;
+  if (DATA){
+    renderMapModule();
+    TRACK.country(id);
+    if (regionSlug){
+      const r = DATA.regions.find(x => slug(x.region) === regionSlug);
+      if (r && MODE === "explore"){ select(r.id, false); setTimeout(() => $("#mapmod").scrollIntoView({ behavior: "smooth", block: "start" }), 50); }
+    }
   }
 }
 
@@ -237,7 +546,6 @@ function prepare(d){
   d.top = confirmed[0];
   d.confirmedCount = confirmed.length;
   d.byId = Object.fromEntries(d.regions.map(r => [r.id, r]));
-  // bounding box of everything that's drawn
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   for (const r of d.regions){
     const n = r.path.match(/-?\d+(\.\d+)?/g).map(Number);
@@ -250,17 +558,8 @@ function prepare(d){
   const p = 14; d.view = [x0-p, y0-p, x1-x0+2*p, y1-y0+2*p];
 }
 
-function renderChips(){
-  $("#chips").innerHTML = INDEX.countries.map(c =>
-    `<button class="chip" aria-pressed="${c.id===COUNTRY.id}" data-id="${esc(c.id)}">${c.flag||""} ${esc(c.name)}</button>`
-  ).join("") + `<span class="chip soon" aria-hidden="true">More soon…</span>`;
-  $("#chips").querySelectorAll("button").forEach(b => b.onclick = () => { location.hash = b.dataset.id; });
-}
-
-function renderShell(){
-  const d = DATA, unit = d.unit || "region", units = unit + "s";
-  const n = d.regions.length;
-  // inset boxes (islands, enclaves): the whole box is tappable for its region
+function renderMapModule(){
+  const d = DATA, unit = d.unit || "region";
   const insetRects = Object.entries(d.insets || {}).map(([id, b]) => {
     const r = d.byId[id];
     return `<rect class="inset" data-id="${esc(id)}" x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" rx="18"/>` +
@@ -268,83 +567,53 @@ function renderShell(){
   }).join("");
   const paths = d.regions.map(r =>
     `<path class="reg" data-id="${esc(r.id)}" d="${r.path}" fill="${CAT[r.cat]||"#64748B"}" fill-opacity=".42" tabindex="0" role="button" aria-label="${esc(r.region)}: ${esc(r.company)}"/>`).join("");
-  // bigger tap targets for tiny regions
   const hits = d.regions.filter(r => (r.box[2]-r.box[0]) < 60 || (r.box[3]-r.box[1]) < 60).map(r =>
     `<circle class="hit" data-id="${esc(r.id)}" cx="${r.label[0]}" cy="${r.label[1]}" r="26"/>`).join("");
   const gold = d.regions.find(r => r.cat === "gold") || d.top;
   const crown = gold ? `<text class="crown" x="${gold.label[0]}" y="${gold.label[1]}">👑</text>` : "";
-  const video = COUNTRY.video ? ` · <a href="${esc(COUNTRY.video)}" target="_blank" rel="noopener">Watch the Short ▶</a>` : "";
-
-  $("#app").innerHTML = `
-    <div class="title">
-      <div>
-        <h1>${esc(d.country.toUpperCase())} <em>· ${d.year}</em></h1>
-        <p>${n} ${units} · ${n} giants${video}</p>
-      </div>
+  $("#mapmod").innerHTML = `
+    <div class="mtitle"><div><span class="k m">Interactive map · ${d.year || ""}</span><h2 class="sec" style="margin:6px 0 0">The biggest company in every ${esc(unit)}</h2></div>
       <div class="modes" role="group" aria-label="Mode">
         <button data-m="explore" aria-pressed="${MODE==="explore"}">Explore</button>
         <button data-m="guess" aria-pressed="${MODE==="guess"}">🎯 Guess #1</button>
-      </div>
-    </div>
-    <div class="grid">
-      <div class="mapbox">
-        <svg class="map ${MODE==="guess"?"guess":""}" id="map" viewBox="${d.view.join(" ")}" xmlns="http://www.w3.org/2000/svg">
-          ${insetRects}${paths}${hits}${crown}
-        </svg>
-      </div>
+      </div></div>
+    <div class="mgrid">
+      <div class="mapbox"><svg class="map ${MODE==="guess"?"guess":""}" id="map" viewBox="${d.view.join(" ")}" xmlns="http://www.w3.org/2000/svg">${insetRects}${paths}${hits}${crown}</svg></div>
       <div class="side">
-        <div class="card" id="card"></div>
-        <section>
-          <h2>Ranking by revenue</h2>
-          <div class="rank-list" id="ranking"></div>
-        </section>
+        <div class="mcard" id="card"></div>
+        <h3 class="small">Ranking by revenue</h3>
+        <div class="rank-list" id="ranking"></div>
       </div>
     </div>
-    <section>
-      <h2>How we pick the #1</h2>
-      <div class="about">
-        <ul>
-          <li>Biggest company = highest ${d.year} revenue of the company itself (not the whole group).</li>
-          <li>A company counts where its head office is registered.</li>
-          <li><b>#1 Top seller</b> = biggest in the ${unit}, but we couldn't confirm the exact revenue, so we don't show a number.</li>
-          <li>Sources: ${esc(d.sources || d.source_line)}.</li>
-        </ul>
-      </div>
-    </section>`;
-
+    <h3 class="small" style="margin-top:26px">How we pick the #1</h3>
+    <div class="about"><ul>
+      <li>Biggest company = highest ${d.year || ""} revenue of the company itself (not the whole group), unless the source line says otherwise.</li>
+      <li>A company counts where its head office is registered.</li>
+      <li><b>#1 Top seller</b> = biggest in the ${esc(unit)}, but we couldn't confirm the exact revenue, so we don't show a number.</li>
+      <li>Sources: ${esc(d.sources || d.source_line)}.</li>
+    </ul></div>`;
   const svg = $("#map");
   svg.addEventListener("click", e => { const id = e.target.dataset && e.target.dataset.id; if (id) onTap(id); });
   svg.addEventListener("keydown", e => { if ((e.key==="Enter"||e.key===" ") && e.target.dataset.id){ e.preventDefault(); onTap(e.target.dataset.id); } });
-  $("#app").querySelectorAll(".modes button").forEach(b => b.onclick = () => setMode(b.dataset.m));
+  document.querySelectorAll("#mapmod .modes button").forEach(b => b.onclick = () => { MODE = b.dataset.m; SEL = null; GUESSED = null; renderMapModule(); });
   renderRanking();
   renderCard();
 }
-
-function setMode(m){
-  MODE = m; SEL = null; GUESSED = null;
-  renderShell();
-}
-
-function onTap(id){
-  if (MODE === "guess"){ guess(id); return; }
-  select(id, true);
-}
-
+function onTap(id){ if (MODE === "guess") return guess(id); select(id, true); }
 function select(id, updateHash){
   SEL = id;
   const svg = $("#map");
   svg.classList.add("has-sel");
   svg.querySelectorAll(".reg").forEach(p => p.classList.toggle("sel", p.dataset.id === id));
   const sel = svg.querySelector(`.reg[data-id="${CSS.escape(id)}"]`);
-  if (sel) svg.insertBefore(sel, svg.querySelector(".hit, .crown")); // bring to front (outline not hidden)
+  if (sel) svg.insertBefore(sel, svg.querySelector(".hit, .crown"));
   document.querySelectorAll(".row").forEach(r => r.classList.toggle("sel", r.dataset.id === id));
   renderCard(true);
   if (updateHash){
-    history.replaceState(null, "", `#${COUNTRY.id}/${slug(DATA.byId[id].region)}`);
+    history.replaceState(null, "", `#/country/${DATA._id}/${slug(DATA.byId[id].region)}`);
     TRACK.region(DATA.byId[id].region);
   }
 }
-
 function guess(id){
   if (GUESSED) return;
   const d = DATA, right = d.top.id, svg = $("#map");
@@ -352,91 +621,67 @@ function guess(id){
   svg.querySelector(`.reg[data-id="${CSS.escape(right)}"]`).classList.add("right");
   if (id !== right) svg.querySelector(`.reg[data-id="${CSS.escape(id)}"]`).classList.add("wrong");
   const score = store.get("bigfact_guesses") || {};
-  score[COUNTRY.id] = id === right;
+  score[DATA._id] = id === right;
   store.set("bigfact_guesses", score);
   renderCard(true);
 }
-
 function renderCard(anim){
   const c = $("#card"), d = DATA, unit = d.unit || "region";
   if (MODE === "guess"){
     c.style.setProperty("--c", "var(--yellow)");
     if (!GUESSED){
-      c.innerHTML = `<div class="k">Guess mode</div>
-        <div class="co">Where is ${esc(d.country)}'s #1?</div>
-        <div class="empty">Tap the <b>${unit}</b> you think has the biggest company in the whole country.</div>`;
+      c.innerHTML = `<div class="kk">Guess mode</div><div class="co">Where is ${esc(d.country)}'s #1?</div>
+        <div class="empty">Tap the <b>${esc(unit)}</b> you think has the biggest company in the whole country.</div>`;
     } else {
       const t = d.top, g = d.byId[GUESSED], ok = GUESSED === t.id;
       const score = store.get("bigfact_guesses") || {};
       const wins = Object.values(score).filter(Boolean).length, tries = Object.keys(score).length;
-      c.innerHTML = `<div class="k">${ok ? "🎉 Correct!" : "❌ Not this time"}</div>
-        <div class="co">${esc(t.company)}</div>
-        <div class="meta">${esc(t.region)} · ${esc(t.sector)}</div>
+      c.innerHTML = `<div class="kk">${ok ? "🎉 Correct!" : "❌ Not this time"}</div>
+        <div class="co">${esc(t.company)}</div><div class="meta">${esc(t.region)} · ${esc(t.sector)}</div>
         <div class="big" data-count="${t.revenue_eur_m}">${money(t.revenue_eur_m)}</div>
         ${ok ? "" : `<div class="rank">You picked ${esc(g.region)}: ${esc(g.company)}${g.revenue_eur_m!=null ? " · " + money(g.revenue_eur_m) : ""}</div>`}
         <div class="rank">Your score: ${wins}/${tries} ${tries===1?"country":"countries"}</div>
         <button class="btn" id="again">Explore the map →</button>`;
-      $("#again").onclick = () => setMode("explore");
+      $("#again").onclick = () => { MODE = "explore"; SEL = null; GUESSED = null; renderMapModule(); };
       countUp(c.querySelector(".big"));
     }
   } else if (!SEL){
     c.style.setProperty("--c", "var(--muted)");
-    c.innerHTML = `<div class="k">${esc(d.country)} · ${d.regions.length} ${unit}s</div>
-      <div class="co">Tap a ${unit}</div>
+    c.innerHTML = `<div class="kk">${esc(d.country)} · ${d.regions.length} ${esc(unit)}s</div><div class="co">Tap a ${esc(unit)}</div>
       <div class="empty">See its biggest company, what it does and how much it sells.<br>👑 marks the #1 in the whole country.</div>`;
   } else {
     const r = d.byId[SEL];
     c.style.setProperty("--c", CAT[r.cat] || "#64748B");
     const meta = [r.sector, r.hq ? r.hq : (r.founded ? `Founded ${r.founded}` : "")].filter(Boolean).map(esc).join(" · ");
-    const stat = r.revenue_eur_m != null
-      ? `<div class="big" data-count="${r.revenue_eur_m}">${money(r.revenue_eur_m)}</div>`
-      : `<div class="top">#1 TOP SELLER IN THE ${unit.toUpperCase()}</div>`;
+    const stat = r.revenue_eur_m != null ? `<div class="big" data-count="${r.revenue_eur_m}">${money(r.revenue_eur_m)}</div>` : `<div class="top1">#1 TOP SELLER IN THE ${esc(unit.toUpperCase())}</div>`;
     const rank = r.rank && !(r.rank === 1 && /#1/.test(r.note || "")) ? `<div class="rank">${r.rank === 1 ? "👑 Biggest in all of " + esc(d.country) : `#${r.rank} of ${d.confirmedCount} with confirmed revenue`}</div>` : "";
-    c.innerHTML = `<div class="k">${esc(r.region)}</div>
-      <div class="co">${esc(r.company)}</div>
-      <div class="meta">${meta}</div>
-      ${stat}
-      ${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}
-      ${rank}`;
+    c.innerHTML = `<div class="kk">${esc(r.region)}</div><div class="co">${esc(r.company)}</div><div class="meta">${meta}</div>${stat}${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}${rank}`;
     countUp(c.querySelector(".big"));
   }
   if (anim){ c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
 }
-
 function countUp(el){
   if (!el || !el.dataset.count) return;
   const target = +el.dataset.count, t0 = performance.now(), dur = 700;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const step = now => {
-    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-    el.textContent = money(target * e);
-    if (k < 1) requestAnimationFrame(step); else el.textContent = money(target);
-  };
+  const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = money(target * e); if (k < 1) requestAnimationFrame(step); else el.textContent = money(target); };
   requestAnimationFrame(step);
 }
-
 function renderRanking(){
   const d = DATA, max = d.top ? d.top.revenue_eur_m : 1;
   const conf = d.regions.filter(r => r.rank).sort((a,b) => a.rank - b.rank);
   const rest = d.regions.filter(r => !r.rank);
-  const hide = MODE === "guess";
   const row = (r, n) => `<button class="row ${r.id===SEL?"sel":""}" data-id="${esc(r.id)}" style="--c:${CAT[r.cat]||"#64748B"}">
-      <span class="n">${n}</span>
-      <span class="who"><b>${esc(r.company)}</b><small>${esc(r.region)} · ${esc(r.sector)}</small></span>
-      <span class="v ${r.rank?"":"top1"}">${r.rank ? money(r.revenue_eur_m) : "#1 TOP SELLER"}</span>
-      ${r.rank ? `<span class="bar" style="width:${Math.max(3, r.revenue_eur_m / max * 100)}%"></span>` : ""}
-    </button>`;
-  $("#ranking").innerHTML = hide
-    ? `<div class="sep">Hidden while you guess 🤫</div>`
-    : conf.map(r => row(r, r.rank)).join("") +
-      (rest.length ? `<div class="sep">Revenue not confirmed</div>` + rest.map(r => row(r, "–")).join("") : "");
-  $("#ranking").querySelectorAll(".row").forEach(b => b.onclick = () => {
-    select(b.dataset.id, true);
-    if (window.innerWidth < 900) $("#map").scrollIntoView({behavior:"smooth", block:"start"});
-  });
+      <span class="n">${n}</span><span class="who"><b>${esc(r.company)}</b><small>${esc(r.region)} · ${esc(r.sector)}</small></span>
+      <span class="v ${r.rank?"":"t1"}">${r.rank ? money(r.revenue_eur_m) : "#1 TOP SELLER"}</span>
+      ${r.rank ? `<span class="bar" style="width:${Math.max(3, r.revenue_eur_m / max * 100)}%"></span>` : ""}</button>`;
+  $("#ranking").innerHTML = MODE === "guess" ? `<div class="sep">Hidden while you guess 🤫</div>`
+    : conf.map(r => row(r, r.rank)).join("") + (rest.length ? `<div class="sep">Revenue not confirmed</div>` + rest.map(r => row(r, "–")).join("") : "");
+  $("#ranking").querySelectorAll(".row").forEach(b => b.onclick = () => { select(b.dataset.id, true); if (window.innerWidth < 900) $("#map").scrollIntoView({ behavior:"smooth", block:"start" }); });
 }
 
-boot();
+/* ---------- start ---------- */
+loadBase().then(route);
 </script>
 </body>
 </html>
