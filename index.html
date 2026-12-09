@@ -390,7 +390,7 @@ async function pageHome(){
   const items = S.feed.items || [];
   const top = items[0];
   const topYt = top ? ytId(top.video_url) : null;
-  const latest = (S.latest || []).filter(v => v.yt_id !== topYt).slice(0, 6);
+  const latest = (S.latest || []).slice(0, 8); // todos, incluindo o do destaque
   const cs = countryList();
   const cats = Object.entries(S.feed.categories || {}).filter(([, n]) => n);
   const hero = top ? `
