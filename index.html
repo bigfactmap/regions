@@ -245,6 +245,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const money = m => m >= 1000 ? `€${(m/1000).toFixed(2)}B` : `€${Math.round(m)}M`;
 const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const flagOf = iso2 => iso2 && /^[A-Z]{2}$/.test(iso2) ? String.fromCodePoint(...[...iso2].map(c => 0x1f1a5 + c.charCodeAt(0))) : "";
+// "The Biggest Company in Every Region of Spain 🇪🇸 #shorts" → "…of Spain"
+const cleanTitle = t => String(t ?? "").replace(/#\p{L}[\p{L}\p{N}_]*/gu, "").replace(/[\u{1F1E6}-\u{1F1FF}]/gu, "").replace(/\s{2,}/g, " ").replace(/\s+([|·:,.!?])/g, "$1").trim();
 const fmtDate = iso => iso ? new Date(iso).toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" }) : "";
 const ytId = u => { try { const x = new URL(u); return x.searchParams.get("v") || (/youtu\.be$/.test(x.host) ? x.pathname.slice(1) : (x.pathname.match(/\/(shorts|embed)\/([\w-]{6,})/) || [])[2]) || null; } catch(e){ return null; } };
 const store = {
@@ -294,13 +296,14 @@ const TRACK = (() => {
 })();
 
 /* ---------- data ---------- */
-const S = { feed: null, legacy: { countries: [] }, countries: new Map(), apiOk: false };
+const S = { latest: [], feed: null, legacy: { countries: [] }, countries: new Map(), apiOk: false };
 const cache = {};
 async function getJSON(url){ const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return r.json(); }
 const api = p => cache["api:" + p] || (cache["api:" + p] = getJSON(API + p).catch(e => { delete cache["api:" + p]; throw e; }));
 
 async function loadBase(){
-  const [feed, legacy] = await Promise.allSettled([api("feed"), getJSON("countries.json")]);
+  const [feed, legacy, latest] = await Promise.allSettled([api("feed"), getJSON("countries.json"), api("latest")]);
+  if (latest.status === "fulfilled") S.latest = latest.value.videos || [];
   if (feed.status === "fulfilled"){ S.feed = feed.value; S.apiOk = true; }
   else S.feed = { items: [], countries: [], categories: {}, category_names: CATS, facts: [] };
   if (legacy.status === "fulfilled") S.legacy = legacy.value;
@@ -322,13 +325,22 @@ const realCountries = () => countryList().filter(c => !c.special);
 /* ---------- small components ---------- */
 function thumbOf(it){ const id = ytId(it.video_url); return it.thumb_url || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "icon-192.png"); }
 function kickerOf(it){
-  const cs = (it.countries || []).map(id => { const c = S.countries.get(id) || (BY_ID.get(id) ? { flag: flagOf(BY_ID.get(id)[0]) } : null); return c ? c.flag : ""; }).join("");
+  const fl = (it.countries || []).map(id => { const c = S.countries.get(id) || (BY_ID.get(id) ? { flag: flagOf(BY_ID.get(id)[0]) } : null); return c ? c.flag : ""; }).filter(Boolean);
+  const cs = fl.length > 2 ? fl.slice(0, 2).join("") + " +" + (fl.length - 2) : fl.join("");
   return `${esc(CATS[it.category] || "")}${cs ? " · " + cs : ""}`;
 }
 function card(it){
   return `<a class="card rv" href="#/video/${esc(it.slug)}">
     <div class="thumb"><img loading="lazy" src="${esc(thumbOf(it))}" alt=""></div>
-    <div class="in2"><span class="k">${kickerOf(it)}</span><h3>${esc(it.title)}</h3>${it.summary ? `<p>${esc(it.summary)}</p>` : ""}<time>${fmtDate(it.published_at)}</time></div>
+    <div class="in2"><span class="k">${kickerOf(it)}</span><h3>${esc(cleanTitle(it.title))}</h3>${it.summary ? `<p>${esc(it.summary)}</p>` : ""}<time>${fmtDate(it.published_at)}</time></div>
+  </a>`;
+}
+function ycard(v){
+  const inSite = !!v.slug;
+  const k = inSite ? kickerOf(v) : "▶ YouTube";
+  return `<a class="card rv" href="${inSite ? "#/video/" + esc(v.slug) : esc(v.url)}"${inSite ? "" : ' target="_blank" rel="noopener"'}>
+    <div class="thumb"><img loading="lazy" src="${esc(v.thumb_url)}" alt=""></div>
+    <div class="in2"><span class="k">${k}</span><h3>${esc(cleanTitle(v.title))}</h3><time>${fmtDate(v.published_at)}</time></div>
   </a>`;
 }
 function ccard(c){
@@ -377,12 +389,14 @@ window.addEventListener("hashchange", () => { route(); if (!/^#\/country\/[^/]+\
 async function pageHome(){
   const items = S.feed.items || [];
   const top = items[0];
+  const topYt = top ? ytId(top.video_url) : null;
+  const latest = (S.latest || []).filter(v => v.yt_id !== topYt).slice(0, 6);
   const cs = countryList();
   const cats = Object.entries(S.feed.categories || {}).filter(([, n]) => n);
   const hero = top ? `
     <section class="hero">
-      <div class="rv"><span class="k">${kickerOf(top)} · Latest video</span>
-        <h1>${esc(top.title)}</h1>
+      <div class="rv"><span class="k">${kickerOf(top)} · ${top.published_at ? fmtDate(top.published_at) : "Latest video"}</span>
+        <h1>${esc(cleanTitle(top.title))}</h1>
         ${top.summary ? `<p class="lead">${esc(top.summary)}</p>` : ""}
         <div class="btns"><a class="btn" href="#/video/${esc(top.slug)}">Explore the data →</a>${top.video_url ? `<a class="btn yt2" href="${esc(top.video_url)}" target="_blank" rel="noopener">▶ Watch</a>` : ""}</div>
       </div>
@@ -397,7 +411,8 @@ async function pageHome(){
       <a class="media rv" href="#/atlas" id="heroAtlas" aria-label="Open the atlas"><div class="atlas" style="border:0;border-radius:0;height:100%;padding:0"><div class="loading">Loading map…</div></div></a>
     </section>`;
   $("#app").innerHTML = hero + `
-    ${items.length > 1 ? `<section class="block"><div class="rowhead"><h2 class="sec">Latest videos</h2><a class="more" href="#/library">All videos →</a></div><div class="grid">${items.slice(1, 7).map(card).join("")}</div></section>` : ""}
+    ${latest.length ? `<section class="block"><div class="rowhead"><h2 class="sec">Latest videos</h2><a class="more" href="#/library">All videos →</a></div><div class="grid">${latest.map(ycard).join("")}</div></section>`
+      : items.length > 1 ? `<section class="block"><div class="rowhead"><h2 class="sec">Latest videos</h2><a class="more" href="#/library">All videos →</a></div><div class="grid">${items.slice(1, 7).map(card).join("")}</div></section>` : ""}
     ${cats.length ? `<section class="block"><h2 class="sec">Explore by theme</h2><div class="chips">${cats.map(([k, n]) => `<a class="chip rv" href="#/library/${k}">${esc(CATS[k] || k)} <small>${n}</small></a>`).join("")}</div></section>` : ""}
     ${cs.filter(c => !c.special).length ? `<section class="block"><div class="rowhead"><h2 class="sec">Countries explored</h2><a class="more" href="#/atlas">Atlas →</a></div><div class="clist">${cs.filter(c => !c.special).map(ccard).join("")}</div></section>` : ""}
     ${(S.feed.facts || []).length ? `<section class="block"><h2 class="sec">Did you know?</h2><div class="facts">${S.feed.facts.slice(0, 4).map(fact).join("")}</div></section>` : ""}
@@ -478,7 +493,7 @@ async function pageVideo(sl){
   }).sort((a, b) => ((b.s && b.s.value) || -1) - ((a.s && a.s.value) || -1));
   $("#app").innerHTML = `
     <article>
-      <section class="chead rv"><span class="k">${esc(CATS[it.category] || "")}${it.published_at ? " · " + fmtDate(it.published_at) : ""}</span><h1 style="margin-top:10px">${esc(it.title)}</h1></section>
+      <section class="chead rv"><span class="k">${esc(CATS[it.category] || "")}${it.published_at ? " · " + fmtDate(it.published_at) : ""}</span><h1 style="margin-top:10px">${esc(cleanTitle(it.title))}</h1></section>
       <div class="vgrid">
         <div class="rv">${id ? `<div class="player ${isShort ? "short" : ""}"><iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}" title="${esc(it.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : `<a class="hero media" href="${esc(it.video_url || "#")}" target="_blank" rel="noopener"><img src="${esc(thumbOf(it))}" alt=""></a>`}</div>
         <aside class="vside rv">
