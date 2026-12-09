@@ -1,0 +1,204 @@
+{
+ "updated": "2026-12-09",
+ "packages": [
+  {
+   "file": "portugal.json",
+   "title": "The Biggest Company in Every Region of Portugal",
+   "category": "companies",
+   "series": "regions",
+   "countries": [
+    "portugal"
+   ],
+   "has_map": true,
+   "match": [
+    "biggest compan",
+    "portugal"
+   ]
+  },
+  {
+   "file": "spain.json",
+   "title": "The Biggest Company in Every Region of Spain",
+   "category": "companies",
+   "series": "regions",
+   "countries": [
+    "spain"
+   ],
+   "has_map": true,
+   "match": [
+    "biggest compan",
+    "spain"
+   ]
+  },
+  {
+   "file": "sweden.json",
+   "title": "The Biggest Company in Every Region of Sweden",
+   "category": "companies",
+   "series": "regions",
+   "countries": [
+    "sweden"
+   ],
+   "has_map": true,
+   "match": [
+    "biggest compan",
+    "sweden"
+   ]
+  },
+  {
+   "file": "romania.json",
+   "title": "The Biggest Company in Every Region of Romania",
+   "category": "companies",
+   "series": "regions",
+   "countries": [
+    "romania"
+   ],
+   "has_map": true,
+   "match": [
+    "biggest compan",
+    "romania"
+   ]
+  },
+  {
+   "file": "poland.json",
+   "title": "The Biggest Company in Every Region of Poland",
+   "category": "companies",
+   "series": "regions",
+   "countries": [
+    "poland"
+   ],
+   "has_map": true,
+   "match": [
+    "biggest compan",
+    "poland"
+   ]
+  },
+  {
+   "file": "united_states.json",
+   "title": "The Biggest Company in Every Region of United States",
+   "category": "companies",
+   "series": "regions",
+   "countries": [
+    "united_states"
+   ],
+   "has_map": true,
+   "match": [
+    "biggest compan",
+    "united states"
+   ]
+  },
+  {
+   "file": "france.json",
+   "title": "The Biggest Company in Every Region of France",
+   "category": "companies",
+   "series": "regions",
+   "countries": [
+    "france"
+   ],
+   "has_map": true,
+   "match": [
+    "biggest compan",
+    "france"
+   ]
+  },
+  {
+   "file": "norway.json",
+   "title": "The Biggest Company in Every Region of Norway",
+   "category": "companies",
+   "series": "regions",
+   "countries": [
+    "norway"
+   ],
+   "has_map": true,
+   "match": [
+    "biggest compan",
+    "norway"
+   ]
+  },
+  {
+   "file": "denmark.json",
+   "title": "The Biggest Company in Every Region of Denmark",
+   "category": "companies",
+   "series": "regions",
+   "countries": [
+    "denmark"
+   ],
+   "has_map": true,
+   "match": [
+    "biggest compan",
+    "denmark"
+   ]
+  },
+  {
+   "file": "finland.json",
+   "title": "The Biggest Company in Every Region of Finland",
+   "category": "companies",
+   "series": "regions",
+   "countries": [
+    "finland"
+   ],
+   "has_map": true,
+   "match": [
+    "biggest compan",
+    "finland"
+   ]
+  },
+  {
+   "file": "belgium.json",
+   "title": "The Biggest Company in Every Region of Belgium",
+   "category": "companies",
+   "series": "regions",
+   "countries": [
+    "belgium"
+   ],
+   "has_map": true,
+   "match": [
+    "biggest compan",
+    "belgium"
+   ]
+  },
+  {
+   "file": "most-islands.json",
+   "title": "The Country With the Most Islands",
+   "category": "geography",
+   "series": "didyouknow",
+   "countries": [
+    "sweden",
+    "norway",
+    "finland",
+    "indonesia"
+   ],
+   "has_map": false,
+   "match": [
+    "island"
+   ]
+  },
+  {
+   "file": "roman-empire.json",
+   "title": "How Rich Was the Roman Empire? (In Today's Money)",
+   "category": "history",
+   "series": "history",
+   "countries": [
+    "italy"
+   ],
+   "has_map": false,
+   "match": [
+    "roman"
+   ]
+  },
+  {
+   "file": "most-airports.json",
+   "title": "Which Country Has the Most Airports?",
+   "category": "geography",
+   "series": "didyouknow",
+   "countries": [
+    "united_states",
+    "brazil",
+    "australia",
+    "russia"
+   ],
+   "has_map": false,
+   "match": [
+    "airport"
+   ]
+  }
+ ]
+}
