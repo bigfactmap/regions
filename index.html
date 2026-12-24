@@ -216,8 +216,8 @@ h3.small{font-size:12px;font-weight:900;letter-spacing:1.5px;color:var(--muted);
 .qgrid{display:grid;gap:18px;align-items:start}
 .qgrid>*{min-width:0}
 @media(min-width:980px){.qgrid{grid-template-columns:1.75fr 1fr}}
-.bhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;padding:0 6px}
-.bhead h2{font-family:var(--display);font-weight:500;font-size:23px;line-height:1.2}
+.bhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin-bottom:12px;padding:0 6px}
+.bhead h2{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.2;white-space:nowrap}
 .bhead span{color:var(--muted);font-size:13px;white-space:nowrap}
 .board{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2vw,20px)}
 .board ol{list-style:none}
@@ -232,6 +232,8 @@ h3.small{font-size:12px;font-weight:900;letter-spacing:1.5px;color:var(--muted);
 .board .foot small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
 .txt{color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:2px;padding:8px 0}
 .tag{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:6px;border:1px solid var(--line2);color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.8px;vertical-align:1px}
+#game+#join:not(:empty){margin-top:18px}
+#game+#join .save{margin-top:0}
 .save{margin-top:20px;padding:18px;border-radius:16px;border:1px solid var(--line2);background:var(--bg2)}
 .save h4{font-family:var(--display);font-weight:500;font-size:21px;line-height:1.25}
 .save p{color:var(--soft)}
@@ -590,7 +592,8 @@ async function pageVideo(sl){
 }
 
 /* ---------- play: daily quiz + games (questions come from quiz.json, made from the validated video data) ---------- */
-const QUIZ_GRID = `<div class="qgrid"><div id="daily"></div><div><div class="board"><div class="bhead"><h2>🏆 Weekly ranking</h2><span>New every Monday</span></div><div id="board"></div></div></div></div>`;
+const BOARD_BOX = `<div><div class="board"><div class="bhead"><h2>🏆 Weekly ranking</h2><span>New every Monday</span></div><div id="board"></div></div></div>`;
+const QUIZ_GRID = `<div class="qgrid"><div id="daily"></div>${BOARD_BOX}</div>`;
 let QUIZ = null, TICK = 0, MEMO = null;
 async function loadQuiz(){ return QUIZ || (QUIZ = await getJSON("quiz.json")); }
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -647,7 +650,7 @@ function renderDone(box, day, qs, st, focus){
     <span class="k">Quiz #${day + 1} · Done for today</span>
     <div class="score">${ok}/${qs.length}</div>
     <div class="sq" role="img" aria-label="${ok} right out of ${qs.length}">${sq}</div>
-    <div class="dstats"><span>Points today <b>${pointsOf(ok, qs.length)}</b></span><span>Streak <b>${st.streak || 1} ${(st.streak || 1) === 1 ? "day" : "days"}</b></span><span>Best <b>${st.best || 1}</b></span><span>Next quiz in <b id="qleft"></b></span></div>
+    <div class="dstats"><span>Points today <b>${pointsOf(ok, qs.length) + gamePts(gameState())}</b></span><span>Streak <b>${st.streak || 1} ${(st.streak || 1) === 1 ? "day" : "days"}</b></span><span>Best <b>${st.best || 1}</b></span><span>Next quiz in <b id="qleft"></b></span></div>
     <div id="join"></div>
     <div class="btns"><button class="btn" id="qshare">Share my score</button><a class="btn ghost" href="#/play/sells">Keep playing →</a></div>
     <ul class="rev">${qs.map((q, n) => `<li><span aria-hidden="true">${st.ans[n] === q.a ? "✓" : "✗"}</span><div>${esc(q.q)} <b>${esc(q.o[q.a])}</b><small>${esc(q.w)}</small><small>${srcLine(q)}</small></div></li>`).join("")}</ul></div>`;
@@ -670,6 +673,12 @@ function renderDone(box, day, qs, st, focus){
   };
   if (focus) b.focus({ preventScroll: true });
 }
+/* games: 10 points per right answer, up to 100 a day in each game (the server applies the same limit) */
+let GMEM = null;
+const GMAX = 10;
+function gameState(){ const g = store.get("bigfact_games") || GMEM, day = dayNo(); return g && g.day === day ? g : { day, sells: 0, shapes: 0 }; }
+const gamePts = g => (g.sells + g.shapes) * 10;
+function addHit(key){ const g = gameState(); if (g[key] >= GMAX) return false; g[key]++; GMEM = g; store.set("bigfact_games", g); return true; }
 const best = k => (store.get("bigfact_best") || {})[k] || 0;
 function saveBest(k, n){ const b = store.get("bigfact_best") || {}; if (n > (b[k] || 0)){ b[k] = n; store.set("bigfact_best", b); } }
 async function pagePlay(game){
@@ -703,16 +712,31 @@ async function rpc(fn, body){
   if (!r.ok) throw new Error((v && v.message) || r.status);
   return v;
 }
-const sendScore = (pl, st) => rpc("submit", { p_player: pl.id, p_day: st.day, p_answers: st.ans, p_nick: pl.nick });
-async function syncBoard(){ // sends today's answers only if the person saved a name, then shows the table
-  const pl = player(), st = quizState(), full = st.ans.length === QUIZ.days[st.day % QUIZ.days.length].length;
-  let data = null;
-  try {
-    if (pl.joined && full && pl.sent !== st.day){ data = await sendScore(pl, st); pl.sent = st.day; savePlayer(); }
-    else data = await rpc("board", { p_day: st.day, p_player: pl.joined ? pl.id : null });
-  } catch(e){}
-  renderBoard(data, st.day); renderJoin(data);
+let SEQ = 0, LAST = null;
+function today(){ // what this person has done today
+  const st = quizState(), qs = QUIZ.days[st.day % QUIZ.days.length], g = gameState(), full = st.ans.length === qs.length;
+  return { st, g, full, any: full || gamePts(g) > 0, gkey: `${g.day}:${g.sells}:${g.shapes}`, pts: (full ? pointsOf(st.ans.filter((a, n) => a === qs[n].a).length, qs.length) : 0) + gamePts(g) };
 }
+async function sendAll(pl, nick, force){
+  const t = today(), id = { p_player: pl.id, p_day: t.st.day, p_nick: nick }; let data = null;
+  if (t.full && (force || pl.sent !== t.st.day)){ data = await rpc("submit", { ...id, p_answers: t.st.ans }); pl.sent = t.st.day; }
+  if (gamePts(t.g) && (force || pl.gsent !== t.gkey)){ data = await rpc("play", { ...id, p_sells: t.g.sells, p_shapes: t.g.shapes }); pl.gsent = t.gkey; }
+  return data;
+}
+async function syncBoard(){ // sends today's points only if the person saved a name, then shows the ranking
+  const n = ++SEQ, pl = player(); let data = null;
+  try {
+    if (pl.joined){ data = await sendAll(pl, pl.nick); if (data) savePlayer(); }
+    else if (LAST && LAST.day === dayNo()) data = LAST.d;
+    if (!data) data = await rpc("board", { p_day: dayNo(), p_player: pl.joined ? pl.id : null });
+  } catch(e){ data = null; }
+  if (n !== SEQ) return;
+  LAST = data && { day: dayNo(), d: data };
+  renderBoard(data, dayNo());
+  const h = $("#jh"); // never rebuild the form while someone may be typing in it
+  if (h && !pl.joined) h.textContent = askText(); else renderJoin(data);
+}
+const askText = () => `Save your ${today().pts} points on this week's ranking?`;
 /* Three bots keep the table alive while few people play. They are always labelled BOT and leave as players arrive. */
 const BOTS = [["Atlas", .85], ["Compass", .65], ["Pebble", .45]];
 function botPoints(i, day){ // answers every quiz of the week so far, with a fixed skill
@@ -736,24 +760,24 @@ function renderBoard(d, day){
   if (!d){ box.innerHTML = `<p style="color:var(--muted)">The ranking couldn't load. Your quiz still counts. <button class="txt" id="bretry">Try again</button></p>`; $("#bretry").onclick = syncBoard; return; }
   const { rows, bots } = tableRows(d, day);
   box.innerHTML = `<ol>${rows.map(r => `<li class="${r.pos === 1 ? "t1" : ""} ${r.you ? "you" : ""}"><span class="p">${r.pos}</span><span>${esc(r.nick)}${r.bot ? `<span class="tag">BOT</span>` : ""}${r.you ? " <b>(you)</b>" : ""}</span><span class="pts">${r.points}</span></li>`).join("")}</ol>
-    <p class="foot">Each right answer is worth <b>100 points</b>. Get all five and you win 100 more.${bots ? `<small>Can you beat the bots? They leave as more people join.</small>` : ""}</p>`;
+    <p class="foot"><b>Quiz:</b> 100 points per right answer, and 100 more for 5/5.<br><b>Games:</b> 10 points per right answer, up to 100 a day in each.${bots ? `<small>Can you beat the bots? They leave as more people join.</small>` : ""}</p>`;
 }
-function renderJoin(d, edit){ // the question at the end of every quiz
+function renderJoin(d, edit){ // the question at the end of the quiz and under the games
   const box = $("#join"); if (!box) return;
-  const pl = player(), st = quizState(), qs = QUIZ.days[st.day % QUIZ.days.length];
-  if (st.ans.length < qs.length){ box.innerHTML = ""; return; }
-  const pts = pointsOf(st.ans.filter((a, n) => a === qs[n].a).length, qs.length), on = (id, f) => { const e = $("#" + id); if (e) e.onclick = f; };
+  const pl = player(), t = today(), st = t.st;
+  if (!t.any){ box.innerHTML = ""; return; }
+  const on = (id, f) => { const e = $("#" + id); if (e) e.onclick = f; };
   if (pl.joined && !edit){
     const me = d && tableRows(d, st.day).rows.find(r => r.you);
-    box.innerHTML = `<div class="save" aria-live="polite"><p>${me ? `Saved as <b>${esc(pl.nick)}</b>. You're <b>#${me.pos}</b> this week with <b>${me.points} points</b>.` : `We couldn't save your score as <b>${esc(pl.nick)}</b> right now.`}</p>
+    box.innerHTML = `<div class="save" aria-live="polite"><p>${me ? `Saved as <b>${esc(pl.nick)}</b>. You're <b>#${me.pos}</b> this week with <b>${me.points} points</b>.` : `We couldn't save your points as <b>${esc(pl.nick)}</b> right now.`}</p>
       ${me ? `<button class="txt" id="jedit">Change name</button> &nbsp; <button class="txt" id="jleave">Leave and delete my points</button>` : `<button class="txt" id="jretry">Try again</button>`}</div>`;
     on("jretry", syncBoard); on("jedit", () => renderJoin(d, true));
-    on("jleave", async () => { try { await rpc("leave", { p_player: pl.id }); PLAYER = null; store.set("bigfact_player", null); player().skip = st.day; savePlayer(); syncBoard(); } catch(e){ $("#jleave").textContent = "That didn't work. Try again"; } });
+    on("jleave", async () => { try { await rpc("leave", { p_player: pl.id }); PLAYER = LAST = null; store.set("bigfact_player", null); player().skip = st.day; savePlayer(); syncBoard(); } catch(e){ $("#jleave").textContent = "That didn't work. Try again"; } });
     return;
   }
-  if (pl.skip === st.day && !edit){ box.innerHTML = `<button class="txt" id="jback">Save my score on the ranking</button>`; on("jback", () => { delete pl.skip; savePlayer(); renderJoin(d); $("#jname").focus(); }); return; }
-  box.innerHTML = `<div class="save"><h4>${edit ? "Change your name" : `Save your ${pts} points on this week's ranking?`}</h4>
-    <form id="jform"><input id="jname" aria-label="Your name on the ranking" maxlength="16" autocomplete="nickname" value="${esc(pl.nick)}"><button class="btn">${edit ? "Save name" : "Save my score"}</button><button type="button" class="btn ghost" id="jno">${edit ? "Cancel" : "No, thanks"}</button></form>
+  if (pl.skip === st.day && !edit){ box.innerHTML = `<button class="txt" id="jback">Save my points on the ranking</button>`; on("jback", () => { delete pl.skip; savePlayer(); renderJoin(d); $("#jname").focus(); }); return; }
+  box.innerHTML = `<div class="save"><h4${edit ? "" : ` id="jh"`}>${edit ? "Change your name" : askText()}</h4>
+    <form id="jform"><input id="jname" aria-label="Your name on the ranking" maxlength="16" autocomplete="nickname" value="${esc(pl.nick)}"><button class="btn">${edit ? "Save name" : "Save my points"}</button><button type="button" class="btn ghost" id="jno">${edit ? "Cancel" : "No, thanks"}</button></form>
     <div class="bad" id="jbad" role="alert"></div>
     <small>Everyone can see this name, so pick a nickname. We save it with a random ID and your points. No email, no account.</small></div>`;
   $("#jname").onfocus = e => e.target.select();
@@ -764,35 +788,38 @@ function renderJoin(d, edit){ // the question at the end of every quiz
     if (nick.length < 2) return void (bad.textContent = "Write a name with at least 2 letters.");
     b.disabled = true; bad.textContent = "";
     try {
-      const data = await sendScore({ id: pl.id, nick }, st), first = !pl.joined;
-      pl.nick = nick; pl.joined = true; pl.sent = st.day; delete pl.skip; savePlayer(); if (first) played("table join");
-      renderBoard(data, st.day); renderJoin(data);
+      const data = await sendAll(pl, nick, true), first = !pl.joined;
+      pl.nick = nick; pl.joined = true; delete pl.skip; savePlayer(); if (first) played("table join");
+      SEQ++; LAST = { day: st.day, d: data }; renderBoard(data, st.day); renderJoin(data);
     } catch(err){ b.disabled = false; bad.textContent = /name/.test(err.message) ? "That name can't be used. Use letters and numbers, up to 16." : "Couldn't save right now. Try again in a moment."; }
   };
 }
 const gameCards = skip => [["sells", "Who sells more?", "Two companies from the same country. Pick the bigger one."], ["shapes", "Name the country", "You only see its shape."]].filter(g => g[0] !== skip)
-  .map(([k, t, p]) => `<a class="game" href="#/play/${k}"><h3>${t}</h3><p>${p}</p><small>${best(k) ? `Your best streak: ${best(k)}` : "One mistake ends the streak"}</small></a>`).join("")
+  .map(([k, t, p]) => `<a class="game" href="#/play/${k}"><h3>${t}</h3><p>${p}</p><small>10 points each, up to 100 a day${best(k) ? ` · Best streak: ${best(k)}` : ""}</small></a>`).join("")
   + (skip ? `<a class="game" href="#/play"><h3>Today's quiz</h3><p>Five questions. The same for everyone.</p><small>New one every day</small></a>` : "");
 function gamePage(kick, title, skip){
   $("#app").innerHTML = `<section class="chead"><span class="k">${kick}</span><h1>${title}</h1></section>
-    <section style="margin-top:22px" id="game"></section>
+    <section style="margin-top:22px"><div class="qgrid"><div><div id="game"></div><div id="join"></div></div>${BOARD_BOX}</div></section>
     <section class="block"><h2 class="sec">Try another one</h2><div class="games">${gameCards(skip)}</div></section>`;
+  syncBoard();
   return $("#game");
 }
 // shared round: head, options [{html, right, mark}], explanation, next()
 function round(box, key, streak, head, opts, why, next, focus){
-  box.innerHTML = `<div class="daily"><div class="dtop"><span class="k">Streak: ${streak.n}</span><span class="k m">Best: ${best(key)}</span></div>
+  box.innerHTML = `<div class="daily"><div class="dtop"><span class="k">Streak: ${streak.n}</span><span class="k m">Best: ${best(key)}</span><span class="k m" id="gpts">Today: ${gameState()[key] * 10}/100 points</span></div>
     ${head}<div class="opts">${opts.map((o, n) => `<button class="opt" data-n="${n}">${o.html}</button>`).join("")}</div><div class="why" aria-live="polite"></div></div>`;
   const bs = [...box.querySelectorAll(".opt")];
   bs.forEach((b, n) => b.onclick = () => {
     const ok = opts[n].right;
     bs.forEach((x, k) => { x.disabled = true; if (opts[k].right) x.classList.add("ok"); else if (k === n) x.classList.add("no");
       const m = opts[k].mark || (opts[k].right ? "✓" : k === n ? "✗" : ""); if (m) x.insertAdjacentHTML("beforeend", `<span class="m">${esc(m)}</span>`); });
-    const had = streak.n;
+    const had = streak.n, won = ok && addHit(key), full = gameState()[key] >= GMAX;
     if (ok){ streak.n++; saveBest(key, streak.n); } else { if (had) played(`${key}: streak ${had}`); streak.n = 0; }
     box.querySelectorAll(".dtop .k")[0].textContent = ok || !had ? `Streak: ${streak.n}` : `Streak ended at ${had}`;
     box.querySelectorAll(".dtop .k")[1].textContent = `Best: ${best(key)}`;
-    $(".why", box).innerHTML = `<div><p><b>${ok ? "Correct!" : "Not this time."}</b> ${why.text}</p>${why.src ? `<p class="src">${why.src}</p>` : ""}</div><button class="btn">${ok ? "Next" : "Start again"} →</button>`;
+    $("#gpts", box).textContent = `Today: ${gameState()[key] * 10}/100 points`;
+    if (won) syncBoard();
+    $(".why", box).innerHTML = `<div><p><b>${won ? "Correct! +10 points." : ok ? "Correct!" : "Not this time."}</b> ${why.text}${won && full ? " That's all 100 points for today." : ""}</p>${why.src ? `<p class="src">${why.src}</p>` : ""}</div><button class="btn">${ok ? "Next" : "Start again"} →</button>`;
     const nb = $(".why .btn", box); nb.onclick = () => next(true); nb.focus({ preventScroll: true });
   });
   if (focus) bs[0].focus({ preventScroll: true });
