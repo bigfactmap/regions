@@ -179,6 +179,49 @@ h3.small{font-size:12px;font-weight:900;letter-spacing:1.5px;color:var(--muted);
 .chead{padding:34px 0 0}
 .chead .fl{font-size:44px;line-height:1;margin-bottom:10px}
 
+/* play */
+.daily{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:7px}
+.dots i{width:26px;height:8px;border-radius:8px;background:rgba(255,255,255,.12)}
+.dots i.now{background:var(--text)}
+.dots i.ok{background:var(--green)}
+.dots i.no{background:var(--red)}
+.qq{font-family:var(--display);font-weight:500;font-size:clamp(23px,3.6vw,34px);line-height:1.2;margin:18px 0;max-width:22em;text-wrap:balance}
+.opts{display:grid;gap:10px}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:56px;padding:12px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line2);font-weight:600;font-size:16px;transition:border-color .15s,background .15s,opacity .2s}
+.opt:not(:disabled):hover{border-color:var(--yellow)}
+.opt:disabled{cursor:default;opacity:.5}
+.opt.ok,.opt.no{opacity:1}
+.opt.ok{background:rgba(34,197,94,.16);border-color:var(--green)}
+.opt.no{background:rgba(239,68,68,.15);border-color:var(--red)}
+.opt span{overflow-wrap:anywhere}
+.opt small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.opt .m{margin-left:auto;font-weight:800;white-space:nowrap}
+.why{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;min-height:74px}
+.why p{max-width:600px;color:var(--soft)}
+.why p b{color:var(--text)}
+.why .src{font-size:12.5px;color:var(--muted);margin-top:4px}
+.why .src a{text-decoration:underline;text-underline-offset:2px}
+.score{font-family:var(--display);font-weight:700;font-size:clamp(52px,10vw,84px);line-height:1;margin:16px 0 8px}
+.sq{font-size:26px;letter-spacing:4px;line-height:1.3}
+.dstats{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px;color:var(--muted);font-size:14px}
+.dstats b{color:var(--text);font-variant-numeric:tabular-nums}
+.rev{margin-top:22px;border-top:1px solid var(--line);list-style:none}
+.rev li{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
+.rev small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.rev a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.games{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.game{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);transition:border-color .2s}
+.game:hover{border-color:var(--line2)}
+.game h3{font-family:var(--display);font-weight:500;font-size:24px;line-height:1.15}
+.game p{color:var(--soft);font-size:15px}
+.game small{color:var(--muted);font-size:13px;margin-top:auto;padding-top:8px}
+.shape{display:block;width:100%;height:min(38vh,300px);margin:6px 0 18px}
+.shape path{fill:var(--yellow)}
+@media(max-width:620px){.bar{gap:6px}.brand img{width:28px;height:28px}.nav{gap:0}.nav a{padding:7px 8px}.yt{font-size:0;padding:8px 10px}.yt:before{content:"▶";font-size:12px}}
+
 /* video page */
 .vgrid{display:grid;gap:24px;margin-top:22px}
 @media(min-width:900px){.vgrid{grid-template-columns:1.25fr .75fr;align-items:start}}
@@ -213,8 +256,9 @@ footer a{color:var(--text);font-weight:600}
       <a href="#/" data-nav="home">Home</a>
       <a href="#/atlas" data-nav="atlas">Atlas</a>
       <a href="#/library" data-nav="library">Library</a>
+      <a href="#/play" data-nav="play">Play</a>
     </nav>
-    <a class="yt" id="ytChannel" href="#" target="_blank" rel="noopener" hidden>▶ YouTube</a>
+    <a class="yt" id="ytChannel" href="#" aria-label="BigFact on YouTube" target="_blank" rel="noopener" hidden>▶ YouTube</a>
   </div>
 </header>
 
@@ -366,9 +410,9 @@ async function route(){
   const h = location.hash.replace(/^#/, "");
   let [a, b, c] = h.replace(/^\//, "").split("/");
   // old links: #portugal or #portugal/lisboa
-  if (a && !h.startsWith("/") && !["atlas","library","video","country"].includes(a)){ c = b; b = a; a = "country"; }
+  if (a && !h.startsWith("/") && !["atlas","library","video","country","play"].includes(a)){ c = b; b = a; a = "country"; }
   document.querySelectorAll(".nav a").forEach(x => x.toggleAttribute("aria-current", false));
-  const nav = a === "atlas" ? "atlas" : (a === "library" || a === "video") ? "library" : a === "country" ? "atlas" : "home";
+  const nav = a === "atlas" ? "atlas" : (a === "library" || a === "video") ? "library" : a === "country" ? "atlas" : a === "play" ? "play" : "home";
   const cur = document.querySelector(`.nav a[data-nav="${nav}"]`); if (cur) cur.setAttribute("aria-current", "page");
   COUNTRY = null;
   try {
@@ -376,6 +420,7 @@ async function route(){
     else if (a === "library") await pageLibrary(b);
     else if (a === "video" && b) await pageVideo(b);
     else if (a === "country" && b) await pageCountry(b, c);
+    else if (a === "play") await pagePlay(b);
     else await pageHome();
   } catch(e){
     $("#app").innerHTML = `<div class="err">Couldn't load this page. Please try again later.</div>`;
@@ -411,18 +456,20 @@ async function pageHome(){
       <a class="media rv" href="#/atlas" id="heroAtlas" aria-label="Open the atlas"><div class="atlas" style="border:0;border-radius:0;height:100%;padding:0"><div class="loading">Loading map…</div></div></a>
     </section>`;
   $("#app").innerHTML = hero + `
+    <section class="block" id="dailyBlock" hidden><div class="rowhead"><h2 class="sec">Today's quiz</h2><a class="more" href="#/play">More games →</a></div><div id="daily"></div></section>
     ${latest.length ? `<section class="block"><div class="rowhead"><h2 class="sec">Latest videos</h2><a class="more" href="#/library">All videos →</a></div><div class="grid">${latest.map(ycard).join("")}</div></section>`
       : items.length > 1 ? `<section class="block"><div class="rowhead"><h2 class="sec">Latest videos</h2><a class="more" href="#/library">All videos →</a></div><div class="grid">${items.slice(1, 7).map(card).join("")}</div></section>` : ""}
     ${cats.length ? `<section class="block"><h2 class="sec">Explore by theme</h2><div class="chips">${cats.map(([k, n]) => `<a class="chip rv" href="#/library/${k}">${esc(CATS[k] || k)} <small>${n}</small></a>`).join("")}</div></section>` : ""}
     ${cs.filter(c => !c.special).length ? `<section class="block"><div class="rowhead"><h2 class="sec">Countries explored</h2><a class="more" href="#/atlas">Atlas →</a></div><div class="clist">${cs.filter(c => !c.special).map(ccard).join("")}</div></section>` : ""}
     ${(S.feed.facts || []).length ? `<section class="block"><h2 class="sec">Did you know?</h2><div class="facts">${S.feed.facts.slice(0, 4).map(fact).join("")}</div></section>` : ""}
     ${top ? `<section class="block"><div class="rowhead"><h2 class="sec">Atlas</h2><a class="more" href="#/atlas">Open →</a></div><a href="#/atlas" id="homeAtlas" class="rv" style="display:block"><div class="atlas"><div class="loading">Loading map…</div></div></a></section>` : ""}`;
+  loadQuiz().then(() => { const b = $("#dailyBlock"); if (b){ b.hidden = false; renderDaily($("#daily")); } }).catch(() => {});
   const box = $("#heroAtlas .atlas") || $("#homeAtlas .atlas");
   if (box) drawWorld(box, { interactive: false }).catch(() => { box.innerHTML = `<div class="loading">🌍</div>`; });
 }
 
 /* ---------- atlas ---------- */
-let WORLD = null;
+let WORLD = null, FEATS = null;
 function loadScript(src){ return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 async function loadWorld(){
   if (WORLD) return WORLD;
@@ -511,6 +558,180 @@ async function pageVideo(sl){
       ${(it.sources || []).length ? `<section class="block"><h2 class="sec">Sources</h2><ul class="srcs rv">${it.sources.map(s => `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}${s.publisher ? ` — ${esc(s.publisher)}` : ""}${s.year ? ` (${s.year})` : ""}</li>`).join("")}</ul></section>` : ""}
       ${(it.related || []).length ? `<section class="block"><h2 class="sec">Related videos</h2><div class="grid">${it.related.map(card).join("")}</div></section>` : ""}
     </article>`;
+}
+
+/* ---------- play: daily quiz + games (questions come from quiz.json, made from the validated video data) ---------- */
+let QUIZ = null, TICK = 0, MEMO = null;
+async function loadQuiz(){ return QUIZ || (QUIZ = await getJSON("quiz.json")); }
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const dayNo = () => { // same quiz for everyone on the same calendar date
+  const n = new Date(), [y, m, d] = QUIZ.start.split("-").map(Number);
+  return Math.max(0, Math.round((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(y, m - 1, d)) / 864e5));
+};
+const played = (what) => { const c = COUNTRY; COUNTRY = { id: "play" }; TRACK.region(what); COUNTRY = c; };
+function quizState(){
+  const s = store.get("bigfact_quiz") || MEMO || {}, day = dayNo();
+  if (s.day !== day){ s.day = day; s.ans = []; delete s.view; }
+  if (!Array.isArray(s.ans)) s.ans = [];
+  if (s.last != null && s.last < day - 1) s.streak = 0;
+  return s;
+}
+function srcLine(q){
+  const inner = q.c && S.countries.has(q.c) ? `<a href="#/country/${esc(q.c)}">Open the map →</a>` : q.v && (S.feed.items || []).some(i => i.slug === q.v) ? `<a href="#/video/${esc(q.v)}">Watch the video →</a>` : "";
+  const src = q.u && !q.c && !/bigfactmap/.test(q.u) ? `<a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.s)}</a>` : esc(q.s);
+  return `Source: ${src}${inner ? " · " + inner : ""}`;
+}
+function renderDaily(box, focus){
+  if (!box) return;
+  clearInterval(TICK);
+  const day = dayNo(), qs = QUIZ.days[day % QUIZ.days.length], st = quizState();
+  const i = st.view != null && st.view < st.ans.length ? st.view : st.ans.length;
+  if (i >= qs.length) return renderDone(box, day, qs, st, focus);
+  const q = qs[i], picked = st.ans[i], done = picked != null;
+  box.innerHTML = `<div class="daily">
+    <div class="dtop"><span class="k">Quiz #${day + 1} · Question ${i + 1} of ${qs.length}</span>
+      <span class="dots" aria-hidden="true">${qs.map((x, n) => `<i class="${st.ans[n] != null ? (st.ans[n] === x.a ? "ok" : "no") : n === i ? "now" : ""}"></i>`).join("")}</span></div>
+    <h3 class="qq">${esc(q.q)}</h3>
+    <div class="opts">${q.o.map((o, n) => `<button class="opt ${done ? (n === q.a ? "ok" : n === picked ? "no" : "") : ""}" data-n="${n}" ${done ? "disabled" : ""}><span>${esc(o)}</span>${done && n === q.a ? `<span class="m">✓</span>` : done && n === picked ? `<span class="m">✗</span>` : ""}</button>`).join("")}</div>
+    <div class="why" aria-live="polite">${done ? `<div><p><b>${picked === q.a ? "Correct!" : "Not this time."}</b> ${esc(q.w)}</p><p class="src">${srcLine(q)}</p></div><button class="btn" id="qnext">${i + 1 < qs.length ? "Next question" : "See my score"} →</button>` : ""}</div></div>`;
+  box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const s = quizState();
+    if (s.ans.length !== i || s.day !== day) return renderDaily(box); // answered in another tab, or a new day began
+    s.ans.push(+b.dataset.n); s.view = i;
+    if (s.ans.length === qs.length){
+      const ok = s.ans.filter((a, n) => a === qs[n].a).length;
+      s.streak = s.last === day - 1 ? (s.streak || 0) + 1 : 1; s.last = day;
+      s.best = Math.max(s.best || 0, s.streak); s.played = (s.played || 0) + 1;
+      played(`quiz ${day + 1}: ${ok}/${qs.length}`);
+    }
+    store.set("bigfact_quiz", s); MEMO = s; renderDaily(box, true);
+  });
+  const nx = $("#qnext", box);
+  if (nx){ nx.onclick = () => { const s = quizState(); delete s.view; store.set("bigfact_quiz", s); MEMO = s; renderDaily(box, true); }; if (focus) nx.focus({ preventScroll: true }); }
+  else if (focus) $(".opt", box).focus({ preventScroll: true });
+}
+function renderDone(box, day, qs, st, focus){
+  const ok = st.ans.filter((a, n) => a === qs[n].a).length;
+  const sq = qs.map((q, n) => st.ans[n] === q.a ? "🟩" : "🟥").join("");
+  box.innerHTML = `<div class="daily">
+    <span class="k">Quiz #${day + 1} · Done for today</span>
+    <div class="score">${ok}/${qs.length}</div>
+    <div class="sq" role="img" aria-label="${ok} right out of ${qs.length}">${sq}</div>
+    <div class="dstats"><span>Streak <b>${st.streak || 1} ${(st.streak || 1) === 1 ? "day" : "days"}</b></span><span>Best <b>${st.best || 1}</b></span><span>Next quiz in <b id="qleft"></b></span></div>
+    <div class="btns"><button class="btn" id="qshare">Share my score</button><a class="btn ghost" href="#/play/sells">Keep playing →</a></div>
+    <ul class="rev">${qs.map((q, n) => `<li><span aria-hidden="true">${st.ans[n] === q.a ? "✓" : "✗"}</span><div>${esc(q.q)} <b>${esc(q.o[q.a])}</b><small>${esc(q.w)}</small><small>${srcLine(q)}</small></div></li>`).join("")}</ul></div>`;
+  const left = () => {
+    const el = $("#qleft", box); if (!el || !el.isConnected) return clearInterval(TICK);
+    if (dayNo() !== day) return renderDaily(box);
+    const n = new Date(), s = Math.max(0, Math.floor((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 1000));
+    el.textContent = [s / 3600, s / 60 % 60, s % 60].map(x => String(Math.floor(x)).padStart(2, "0")).join(":");
+  };
+  left(); TICK = setInterval(left, 1000);
+  const b = $("#qshare", box);
+  b.onclick = async () => {
+    const url = location.origin + location.pathname + "?src=quiz#/play";
+    const text = `BigFact daily quiz #${day + 1}\n${sq} ${ok}/${qs.length}${st.streak > 1 ? `\n${st.streak} days in a row` : ""}`;
+    played("quiz share");
+    try {
+      if (navigator.share && matchMedia("(pointer:coarse)").matches) await navigator.share({ text, url });
+      else { await navigator.clipboard.writeText(text + "\n" + url); b.textContent = "Copied. Paste it anywhere"; }
+    } catch(e){ if (e.name !== "AbortError") b.textContent = "Couldn't copy"; }
+  };
+  if (focus) b.focus({ preventScroll: true });
+}
+const best = k => (store.get("bigfact_best") || {})[k] || 0;
+function saveBest(k, n){ const b = store.get("bigfact_best") || {}; if (n > (b[k] || 0)){ b[k] = n; store.set("bigfact_best", b); } }
+async function pagePlay(game){
+  if (viewed) TRACK.country("play");
+  await loadQuiz();
+  if (game === "sells") return pageSells();
+  if (game === "shapes") return pageShapes();
+  $("#app").innerHTML = `
+    <section class="chead"><span class="k">Play</span><h1>How well do you know the world?</h1>
+      <p class="lead" style="margin-top:12px">Five new questions every day, all from the data in our videos.</p></section>
+    <section style="margin-top:26px" id="daily"></section>
+    <section class="block"><h2 class="sec">Play as long as you want</h2><div class="games">${gameCards()}</div></section>`;
+  renderDaily($("#daily"));
+}
+const gameCards = skip => [["sells", "Who sells more?", "Two companies from the same country. Pick the bigger one."], ["shapes", "Name the country", "You only see its shape."]].filter(g => g[0] !== skip)
+  .map(([k, t, p]) => `<a class="game" href="#/play/${k}"><h3>${t}</h3><p>${p}</p><small>${best(k) ? `Your best streak: ${best(k)}` : "One mistake ends the streak"}</small></a>`).join("")
+  + (skip ? `<a class="game" href="#/play"><h3>Today's quiz</h3><p>Five questions. The same for everyone.</p><small>New one every day</small></a>` : "");
+function gamePage(kick, title, skip){
+  $("#app").innerHTML = `<section class="chead"><span class="k">${kick}</span><h1>${title}</h1></section>
+    <section style="margin-top:22px" id="game"></section>
+    <section class="block"><h2 class="sec">Try another one</h2><div class="games">${gameCards(skip)}</div></section>`;
+  return $("#game");
+}
+// shared round: head, options [{html, right, mark}], explanation, next()
+function round(box, key, streak, head, opts, why, next, focus){
+  box.innerHTML = `<div class="daily"><div class="dtop"><span class="k">Streak: ${streak.n}</span><span class="k m">Best: ${best(key)}</span></div>
+    ${head}<div class="opts">${opts.map((o, n) => `<button class="opt" data-n="${n}">${o.html}</button>`).join("")}</div><div class="why" aria-live="polite"></div></div>`;
+  const bs = [...box.querySelectorAll(".opt")];
+  bs.forEach((b, n) => b.onclick = () => {
+    const ok = opts[n].right;
+    bs.forEach((x, k) => { x.disabled = true; if (opts[k].right) x.classList.add("ok"); else if (k === n) x.classList.add("no");
+      const m = opts[k].mark || (opts[k].right ? "✓" : k === n ? "✗" : ""); if (m) x.insertAdjacentHTML("beforeend", `<span class="m">${esc(m)}</span>`); });
+    const had = streak.n;
+    if (ok){ streak.n++; saveBest(key, streak.n); } else { if (had) played(`${key}: streak ${had}`); streak.n = 0; }
+    box.querySelectorAll(".dtop .k")[0].textContent = ok || !had ? `Streak: ${streak.n}` : `Streak ended at ${had}`;
+    box.querySelectorAll(".dtop .k")[1].textContent = `Best: ${best(key)}`;
+    $(".why", box).innerHTML = `<div><p><b>${ok ? "Correct!" : "Not this time."}</b> ${why.text}</p>${why.src ? `<p class="src">${why.src}</p>` : ""}</div><button class="btn">${ok ? "Next" : "Start again"} →</button>`;
+    const nb = $(".why .btn", box); nb.onclick = () => next(true); nb.focus({ preventScroll: true });
+  });
+  if (focus) bs[0].focus({ preventScroll: true });
+}
+function pageSells(){
+  const box = gamePage("Game", "Who sells more?", "sells"), ids = Object.keys(QUIZ.cos), streak = { n: 0 };
+  let last = "";
+  const next = focus => {
+    let c, a, b;
+    do { c = ids[Math.floor(Math.random() * ids.length)]; [a, b] = shuffle(QUIZ.cos[c].c); } while (c === last || a[0] === b[0] || Math.max(a[2], b[2]) / Math.min(a[2], b[2]) < 1.15);
+    last = c;
+    const C = QUIZ.cos[c], top = Math.max(a[2], b[2]);
+    const iso = BY_ID.get(c);
+    round(box, "sells", streak, `<h3 class="qq">${iso ? flagOf(iso[0]) + " " : ""}${esc(C.n)}: which one had more revenue in 2024?</h3>`,
+      [a, b].map(x => ({ html: `<span>${esc(x[0])}<small>${esc(x[1])}</small></span>`, right: x[2] === top, mark: money(x[2]) })),
+      { text: `${esc(a[2] > b[2] ? a[0] : b[0])} is ahead.`, src: srcLine({ s: C.s, c }) }, next, focus);
+  };
+  next();
+}
+const SHAPES = { // grouped so that the wrong answers come from the same part of the world
+  europe: ["PT","ES","FR","IT","DE","PL","GB","IE","NO","SE","FI","GR","RO","BG","UA","HU","AT","CH","CZ","IS","HR","DK","NL"],
+  asia: ["CN","IN","JP","TH","VN","MN","KZ","PK","IR","SA","TR","IQ","ID","PH","MM","AF","OM","YE","KR","MY"],
+  africa: ["EG","DZ","MA","LY","NG","ET","KE","TZ","ZA","MG","SO","ML","AO","NA","CD","SD","TD","MZ","GH","SN"],
+  americas: ["US","CA","MX","BR","AR","CL","PE","CO","VE","BO","PY","UY","EC","CU"]
+};
+async function loadShapes(){ // finer borders than the atlas, only loaded for this game
+  if (FEATS) return;
+  await loadWorld();
+  const topo = await getJSON(CDN + "world-atlas@2/countries-50m.json");
+  FEATS = topojson.feature(topo, topo.objects.countries).features;
+}
+async function pageShapes(){
+  const box = gamePage("Game", "Name the country", "shapes"), streak = { n: 0 };
+  box.innerHTML = `<div class="daily"><div class="loading" style="padding:60px 0;text-align:center;color:var(--muted)">Loading map…</div></div>`;
+  try { await loadShapes(); } catch(e){ box.innerHTML = empty("The map couldn't load. Check your connection and try again."); return; }
+  if (!box.isConnected) return;
+  const byIso = new Map(ISO.map(c => [c[0], c])), geo = new Map(FEATS.map(f => [+f.id, f]));
+  let bag = [];
+  const next = focus => {
+    if (!bag.length) bag = shuffle(Object.entries(SHAPES).flatMap(([g, l]) => l.filter(i => geo.has(byIso.get(i)[1])).map(i => [g, i])));
+    const [g, iso] = bag.pop(), c = byIso.get(iso);
+    const names = shuffle([iso, ...shuffle(SHAPES[g].filter(x => x !== iso)).slice(0, 3)]);
+    round(box, "shapes", streak, `<h3 class="qq">Which country is this?</h3><svg class="shape" viewBox="0 0 600 300" role="img" aria-label="Country shape"><path d="${shapeOf(geo.get(c[1]), iso)}"/></svg>`,
+      names.map(i => ({ html: `<span>${esc(byIso.get(i)[3])}</span>`, right: i === iso })),
+      { text: `It's ${flagOf(iso)} ${esc(c[3])}.`, src: S.countries.has(c[2]) ? `<a href="#/country/${esc(c[2])}">See ${esc(c[3])} on BigFact →</a>` : "" }, next, focus);
+  };
+  next();
+}
+const WIDE = ["CA","CN","ID","JP","MY","PH","US"]; // countries spread over many islands
+function shapeOf(f, iso){ // main land only: far-away territories would shrink the shape
+  const g = f.geometry; let polys = g.type === "MultiPolygon" ? g.coordinates : [g.coordinates];
+  const P = polys.map(p => ({ type: "Polygon", coordinates: p })), big = P.reduce((a, b) => d3.geoArea(b) > d3.geoArea(a) ? b : a), c0 = d3.geoCentroid(big);
+  const keep = P.filter(p => p === big || d3.geoDistance(d3.geoCentroid(p), c0) < (WIDE.includes(iso) ? .5 : .15));
+  const geom = { type: "MultiPolygon", coordinates: keep.map(p => p.coordinates) };
+  const pr = d3.geoAzimuthalEqualArea().rotate([-c0[0], -c0[1]]).fitExtent([[10, 10], [590, 290]], geom);
+  return d3.geoPath(pr)(geom);
 }
 
 /* ---------- country (map from the original site + videos and sources) ---------- */
