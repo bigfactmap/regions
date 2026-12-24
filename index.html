@@ -181,6 +181,7 @@ h3.small{font-size:12px;font-weight:900;letter-spacing:1.5px;color:var(--muted);
 
 /* play */
 .daily{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.daily{scroll-margin-top:76px}
 .dtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .dots{display:flex;gap:7px}
 .dots i{width:26px;height:8px;border-radius:8px;background:rgba(255,255,255,.12)}
@@ -212,6 +213,34 @@ h3.small{font-size:12px;font-weight:900;letter-spacing:1.5px;color:var(--muted);
 .rev li{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
 .rev small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .rev a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.qgrid{display:grid;gap:18px;align-items:start}
+.qgrid>*{min-width:0}
+@media(min-width:980px){.qgrid{grid-template-columns:1.75fr 1fr}}
+.bhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;padding:0 6px}
+.bhead h2{font-family:var(--display);font-weight:500;font-size:23px;line-height:1.2}
+.bhead span{color:var(--muted);font-size:13px;white-space:nowrap}
+.board{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2vw,20px)}
+.board ol{list-style:none}
+.board li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;min-height:50px}
+.board li+li{margin-top:6px}
+.board .p{font-family:var(--brand);font-size:22px;color:var(--muted)}
+.board li.t1 .p{color:var(--yellow)}
+.board li.you{background:rgba(255,210,30,.12)}
+.board li.free{border:1px dashed var(--line2);color:var(--muted)}
+.board .pts{font-weight:800;font-variant-numeric:tabular-nums}
+.board .foot{color:var(--soft);margin-top:14px;padding:16px 14px 0;border-top:1px solid var(--line)}
+.board .foot small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.txt{color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:2px;padding:8px 0}
+.tag{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:6px;border:1px solid var(--line2);color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.8px;vertical-align:1px}
+.save{margin-top:20px;padding:18px;border-radius:16px;border:1px solid var(--line2);background:var(--bg2)}
+.save h4{font-family:var(--display);font-weight:500;font-size:21px;line-height:1.25}
+.save p{color:var(--soft)}
+.save p b{color:var(--text)}
+.save form{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.save input{flex:1 1 200px;min-width:0;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font:inherit;font-size:16px;font-weight:600}
+.save small{display:block;color:var(--muted);font-size:13px;margin-top:10px}
+.save .bad{color:#FCA5A5;font-size:14px;margin-top:10px}
+.save .bad:empty{display:none}
 .games{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .game{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);transition:border-color .2s}
 .game:hover{border-color:var(--line2)}
@@ -300,9 +329,9 @@ const store = {
 let COUNTRY = null; // used by TRACK for click events
 
 /* ---------- visit counter (BigFact back office) ---------- */
+const SB = "https://obxaqlempjyweraiaynr.supabase.co/rest/v1/", SB_KEY = "sb_publishable_bzEOvCVmmI3nKGzitOSRPQ_3Tw81Q9Y";
 const TRACK = (() => {
-  const API = "https://obxaqlempjyweraiaynr.supabase.co/rest/v1/bigfact_events";
-  const KEY = "sb_publishable_bzEOvCVmmI3nKGzitOSRPQ_3Tw81Q9Y";
+  const API = SB + "bigfact_events", KEY = SB_KEY;
   const rid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
   let off = false, visitor, session;
   try { off = localStorage.getItem("bigfact_notrack") === "1"; } catch(e){}
@@ -456,14 +485,14 @@ async function pageHome(){
       <a class="media rv" href="#/atlas" id="heroAtlas" aria-label="Open the atlas"><div class="atlas" style="border:0;border-radius:0;height:100%;padding:0"><div class="loading">Loading map…</div></div></a>
     </section>`;
   $("#app").innerHTML = hero + `
-    <section class="block" id="dailyBlock" hidden><div class="rowhead"><h2 class="sec">Today's quiz</h2><a class="more" href="#/play">More games →</a></div><div id="daily"></div></section>
+    <section class="block" id="dailyBlock" hidden><div class="rowhead"><h2 class="sec">Today's quiz</h2><a class="more" href="#/play">More games →</a></div>${QUIZ_GRID}</section>
     ${latest.length ? `<section class="block"><div class="rowhead"><h2 class="sec">Latest videos</h2><a class="more" href="#/library">All videos →</a></div><div class="grid">${latest.map(ycard).join("")}</div></section>`
       : items.length > 1 ? `<section class="block"><div class="rowhead"><h2 class="sec">Latest videos</h2><a class="more" href="#/library">All videos →</a></div><div class="grid">${items.slice(1, 7).map(card).join("")}</div></section>` : ""}
     ${cats.length ? `<section class="block"><h2 class="sec">Explore by theme</h2><div class="chips">${cats.map(([k, n]) => `<a class="chip rv" href="#/library/${k}">${esc(CATS[k] || k)} <small>${n}</small></a>`).join("")}</div></section>` : ""}
     ${cs.filter(c => !c.special).length ? `<section class="block"><div class="rowhead"><h2 class="sec">Countries explored</h2><a class="more" href="#/atlas">Atlas →</a></div><div class="clist">${cs.filter(c => !c.special).map(ccard).join("")}</div></section>` : ""}
     ${(S.feed.facts || []).length ? `<section class="block"><h2 class="sec">Did you know?</h2><div class="facts">${S.feed.facts.slice(0, 4).map(fact).join("")}</div></section>` : ""}
     ${top ? `<section class="block"><div class="rowhead"><h2 class="sec">Atlas</h2><a class="more" href="#/atlas">Open →</a></div><a href="#/atlas" id="homeAtlas" class="rv" style="display:block"><div class="atlas"><div class="loading">Loading map…</div></div></a></section>` : ""}`;
-  loadQuiz().then(() => { const b = $("#dailyBlock"); if (b){ b.hidden = false; renderDaily($("#daily")); } }).catch(() => {});
+  loadQuiz().then(() => { const b = $("#dailyBlock"); if (b){ b.hidden = false; renderDaily($("#daily")); syncBoard(); } }).catch(() => {});
   const box = $("#heroAtlas .atlas") || $("#homeAtlas .atlas");
   if (box) drawWorld(box, { interactive: false }).catch(() => { box.innerHTML = `<div class="loading">🌍</div>`; });
 }
@@ -561,6 +590,7 @@ async function pageVideo(sl){
 }
 
 /* ---------- play: daily quiz + games (questions come from quiz.json, made from the validated video data) ---------- */
+const QUIZ_GRID = `<div class="qgrid"><div id="daily"></div><div><div class="board"><div class="bhead"><h2>🏆 Weekly ranking</h2><span>New every Monday</span></div><div id="board"></div></div></div></div>`;
 let QUIZ = null, TICK = 0, MEMO = null;
 async function loadQuiz(){ return QUIZ || (QUIZ = await getJSON("quiz.json")); }
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -607,7 +637,7 @@ function renderDaily(box, focus){
     store.set("bigfact_quiz", s); MEMO = s; renderDaily(box, true);
   });
   const nx = $("#qnext", box);
-  if (nx){ nx.onclick = () => { const s = quizState(); delete s.view; store.set("bigfact_quiz", s); MEMO = s; renderDaily(box, true); }; if (focus) nx.focus({ preventScroll: true }); }
+  if (nx){ nx.onclick = () => { const s = quizState(); delete s.view; store.set("bigfact_quiz", s); MEMO = s; renderDaily(box, true); if ($("#join")){ $(".daily", box).scrollIntoView({ block: "start" }); syncBoard(); } }; if (focus) nx.focus({ preventScroll: true }); }
   else if (focus) $(".opt", box).focus({ preventScroll: true });
 }
 function renderDone(box, day, qs, st, focus){
@@ -617,7 +647,8 @@ function renderDone(box, day, qs, st, focus){
     <span class="k">Quiz #${day + 1} · Done for today</span>
     <div class="score">${ok}/${qs.length}</div>
     <div class="sq" role="img" aria-label="${ok} right out of ${qs.length}">${sq}</div>
-    <div class="dstats"><span>Streak <b>${st.streak || 1} ${(st.streak || 1) === 1 ? "day" : "days"}</b></span><span>Best <b>${st.best || 1}</b></span><span>Next quiz in <b id="qleft"></b></span></div>
+    <div class="dstats"><span>Points today <b>${pointsOf(ok, qs.length)}</b></span><span>Streak <b>${st.streak || 1} ${(st.streak || 1) === 1 ? "day" : "days"}</b></span><span>Best <b>${st.best || 1}</b></span><span>Next quiz in <b id="qleft"></b></span></div>
+    <div id="join"></div>
     <div class="btns"><button class="btn" id="qshare">Share my score</button><a class="btn ghost" href="#/play/sells">Keep playing →</a></div>
     <ul class="rev">${qs.map((q, n) => `<li><span aria-hidden="true">${st.ans[n] === q.a ? "✓" : "✗"}</span><div>${esc(q.q)} <b>${esc(q.o[q.a])}</b><small>${esc(q.w)}</small><small>${srcLine(q)}</small></div></li>`).join("")}</ul></div>`;
   const left = () => {
@@ -649,9 +680,95 @@ async function pagePlay(game){
   $("#app").innerHTML = `
     <section class="chead"><span class="k">Play</span><h1>How well do you know the world?</h1>
       <p class="lead" style="margin-top:12px">Five new questions every day, all from the data in our videos.</p></section>
-    <section style="margin-top:26px" id="daily"></section>
+    <section style="margin-top:26px">${QUIZ_GRID}</section>
     <section class="block"><h2 class="sec">Play as long as you want</h2><div class="games">${gameCards()}</div></section>`;
   renderDaily($("#daily"));
+  syncBoard();
+}
+/* weekly table: 100 points per right answer, +100 for 5/5. Saving a score is optional; the suggested name is drawn from two word lists. */
+const NAMES = [["Brave","Bright","Calm","Clever","Curious","Daring","Eager","Fast","Gentle","Golden","Happy","Humble","Jolly","Keen","Kind","Lively","Lucky","Mighty","Nimble","Noble","Patient","Polite","Proud","Quick","Quiet","Sharp","Silver","Smart","Steady","Sunny","Swift","Wise"],["Badger","Bear","Beaver","Bison","Camel","Condor","Crane","Dolphin","Eagle","Falcon","Fox","Gecko","Heron","Ibex","Jaguar","Koala","Lemur","Lynx","Moose","Otter","Owl","Panda","Penguin","Puffin","Raven","Seal","Stork","Tiger","Toucan","Turtle","Whale","Wolf"]];
+const pointsOf = (ok, n) => ok * 100 + (ok === n ? 100 : 0);
+const pick = l => l[Math.floor(Math.random() * l.length)];
+const newName = () => `${pick(NAMES[0])} ${pick(NAMES[1])}`;
+let PLAYER = null;
+function player(){
+  if (!PLAYER) PLAYER = store.get("bigfact_player");
+  if (!PLAYER || !PLAYER.id) PLAYER = { id: crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> +c / 4).toString(16)), nick: newName(), joined: false };
+  return PLAYER;
+}
+const savePlayer = () => store.set("bigfact_player", PLAYER);
+async function rpc(fn, body){
+  const r = await fetch(SB + "rpc/bigfact_quiz_" + fn, { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const t = await r.text(), v = t ? JSON.parse(t) : null;
+  if (!r.ok) throw new Error((v && v.message) || r.status);
+  return v;
+}
+const sendScore = (pl, st) => rpc("submit", { p_player: pl.id, p_day: st.day, p_answers: st.ans, p_nick: pl.nick });
+async function syncBoard(){ // sends today's answers only if the person saved a name, then shows the table
+  const pl = player(), st = quizState(), full = st.ans.length === QUIZ.days[st.day % QUIZ.days.length].length;
+  let data = null;
+  try {
+    if (pl.joined && full && pl.sent !== st.day){ data = await sendScore(pl, st); pl.sent = st.day; savePlayer(); }
+    else data = await rpc("board", { p_day: st.day, p_player: pl.joined ? pl.id : null });
+  } catch(e){}
+  renderBoard(data, st.day); renderJoin(data);
+}
+/* Three bots keep the table alive while few people play. They are always labelled BOT and leave as players arrive. */
+const BOTS = [["Atlas", .85], ["Compass", .65], ["Pebble", .45]];
+function botPoints(i, day){ // answers every quiz of the week so far, with a fixed skill
+  const [y, m, d] = QUIZ.start.split("-").map(Number), dow = (new Date(Date.UTC(y, m - 1, d + day)).getUTCDay() + 6) % 7;
+  let sum = 0;
+  for (let k = Math.max(0, day - dow); k <= day; k++){
+    let ok = 0;
+    for (let n = 0; n < 5; n++){ let x = (k + 1) * 7919 + (i + 1) * 104729 + n * 1299709; x = Math.imul(x ^ x >>> 15, 2246822519); x = Math.imul(x ^ x >>> 13, 3266489917); if (((x ^ x >>> 16) >>> 0) / 4294967296 < BOTS[i][1]) ok++; }
+    sum += pointsOf(ok, 5);
+  }
+  return sum;
+}
+function tableRows(d, day){
+  const bots = BOTS.slice(0, Math.max(0, Math.min(3, 5 - d.players))).map((b, i) => ({ nick: b[0], points: botPoints(i, day), bot: true }));
+  const rows = bots.length ? [...d.top, ...bots].sort((a, b) => b.points - a.points || !!a.bot - !!b.bot).map((r, i) => ({ ...r, pos: i + 1 })) : d.top.slice();
+  if (d.you && !rows.some(r => r.you)) rows.push({ ...d.you, you: true });
+  return { rows, bots: bots.length };
+}
+function renderBoard(d, day){
+  const box = $("#board"); if (!box) return;
+  if (!d){ box.innerHTML = `<p style="color:var(--muted)">The ranking couldn't load. Your quiz still counts. <button class="txt" id="bretry">Try again</button></p>`; $("#bretry").onclick = syncBoard; return; }
+  const { rows, bots } = tableRows(d, day);
+  box.innerHTML = `<ol>${rows.map(r => `<li class="${r.pos === 1 ? "t1" : ""} ${r.you ? "you" : ""}"><span class="p">${r.pos}</span><span>${esc(r.nick)}${r.bot ? `<span class="tag">BOT</span>` : ""}${r.you ? " <b>(you)</b>" : ""}</span><span class="pts">${r.points}</span></li>`).join("")}</ol>
+    <p class="foot">Each right answer is worth <b>100 points</b>. Get all five and you win 100 more.${bots ? `<small>Can you beat the bots? They leave as more people join.</small>` : ""}</p>`;
+}
+function renderJoin(d, edit){ // the question at the end of every quiz
+  const box = $("#join"); if (!box) return;
+  const pl = player(), st = quizState(), qs = QUIZ.days[st.day % QUIZ.days.length];
+  if (st.ans.length < qs.length){ box.innerHTML = ""; return; }
+  const pts = pointsOf(st.ans.filter((a, n) => a === qs[n].a).length, qs.length), on = (id, f) => { const e = $("#" + id); if (e) e.onclick = f; };
+  if (pl.joined && !edit){
+    const me = d && tableRows(d, st.day).rows.find(r => r.you);
+    box.innerHTML = `<div class="save" aria-live="polite"><p>${me ? `Saved as <b>${esc(pl.nick)}</b>. You're <b>#${me.pos}</b> this week with <b>${me.points} points</b>.` : `We couldn't save your score as <b>${esc(pl.nick)}</b> right now.`}</p>
+      ${me ? `<button class="txt" id="jedit">Change name</button> &nbsp; <button class="txt" id="jleave">Leave and delete my points</button>` : `<button class="txt" id="jretry">Try again</button>`}</div>`;
+    on("jretry", syncBoard); on("jedit", () => renderJoin(d, true));
+    on("jleave", async () => { try { await rpc("leave", { p_player: pl.id }); PLAYER = null; store.set("bigfact_player", null); player().skip = st.day; savePlayer(); syncBoard(); } catch(e){ $("#jleave").textContent = "That didn't work. Try again"; } });
+    return;
+  }
+  if (pl.skip === st.day && !edit){ box.innerHTML = `<button class="txt" id="jback">Save my score on the ranking</button>`; on("jback", () => { delete pl.skip; savePlayer(); renderJoin(d); $("#jname").focus(); }); return; }
+  box.innerHTML = `<div class="save"><h4>${edit ? "Change your name" : `Save your ${pts} points on this week's ranking?`}</h4>
+    <form id="jform"><input id="jname" aria-label="Your name on the ranking" maxlength="16" autocomplete="nickname" value="${esc(pl.nick)}"><button class="btn">${edit ? "Save name" : "Save my score"}</button><button type="button" class="btn ghost" id="jno">${edit ? "Cancel" : "No, thanks"}</button></form>
+    <div class="bad" id="jbad" role="alert"></div>
+    <small>Everyone can see this name, so pick a nickname. We save it with a random ID and your points. No email, no account.</small></div>`;
+  $("#jname").onfocus = e => e.target.select();
+  on("jno", () => { if (!edit){ pl.skip = st.day; savePlayer(); } renderJoin(d); });
+  $("#jform").onsubmit = async e => {
+    e.preventDefault();
+    const nick = $("#jname").value.replace(/\s+/g, " ").trim(), bad = $("#jbad"), b = $("#jform .btn");
+    if (nick.length < 2) return void (bad.textContent = "Write a name with at least 2 letters.");
+    b.disabled = true; bad.textContent = "";
+    try {
+      const data = await sendScore({ id: pl.id, nick }, st), first = !pl.joined;
+      pl.nick = nick; pl.joined = true; pl.sent = st.day; delete pl.skip; savePlayer(); if (first) played("table join");
+      renderBoard(data, st.day); renderJoin(data);
+    } catch(err){ b.disabled = false; bad.textContent = /name/.test(err.message) ? "That name can't be used. Use letters and numbers, up to 16." : "Couldn't save right now. Try again in a moment."; }
+  };
 }
 const gameCards = skip => [["sells", "Who sells more?", "Two companies from the same country. Pick the bigger one."], ["shapes", "Name the country", "You only see its shape."]].filter(g => g[0] !== skip)
   .map(([k, t, p]) => `<a class="game" href="#/play/${k}"><h3>${t}</h3><p>${p}</p><small>${best(k) ? `Your best streak: ${best(k)}` : "One mistake ends the streak"}</small></a>`).join("")
